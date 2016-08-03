@@ -35,15 +35,15 @@
     #cd  /usr/local/share/supervisor/
     #vi redisQueue.conf
 新增如下内容
-> `            [program:redisQueue]`
->             `command=php  /tmp/wrl/consumerQueue.php`
->             `user =root`
->             `autostart=true`
->             `autorestart=true`
->             `startsecs=3`
->             `stdout_logfile=/usr/local/share/supervisor/redisQueue.log`
+            [program:redisQueue]
+command=php  /tmp/wrl/consumerQueue.php
+user =root
+autostart=true
+autorestart=true
+startsecs=3
+stdout_logfile=/usr/local/share/supervisor/redisQueue.log
 
-    ` #supervisorctl reload `
+     #supervisorctl reload 
 说明：command=后面跟着就是你要守护的shell.
 
 **4.运行命令**
