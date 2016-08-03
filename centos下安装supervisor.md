@@ -42,7 +42,8 @@
 >             `autorestart=true`
 >             `startsecs=3`
 >             `stdout_logfile=/usr/local/share/supervisor/redisQueue.log`
-    #supervisorctl reload 
+
+    ` #supervisorctl reload `
 说明：command=后面跟着就是你要守护的shell.
 
 **4.运行命令**
