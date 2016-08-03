@@ -35,7 +35,7 @@
     #cd  /usr/local/share/supervisor/
     #vi redisQueue.conf
 新增如下内容
-    [program:redisQueue]
+>     [program:redisQueue]
     command=php  /tmp/wrl/consumerQueue.php
     user =root
     autostart=true
