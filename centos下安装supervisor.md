@@ -36,7 +36,7 @@
     #vi redisQueue.conf
 新增如下内容
 >     [program:redisQueue]
-    command=php  /tmp/wrl/consumerQueue.php
+    command=php  /var/www/fp_dev_2/html/script/consumerQueue.php dev
     user =root
     autostart=true
     autorestart=true
