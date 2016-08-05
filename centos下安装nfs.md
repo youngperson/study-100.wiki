@@ -8,6 +8,7 @@ nfs服务器ip：192.168.44.12
 安装完以后先不急着启动，先来了解一下nfs服务运行在哪些端口上，它默认需要使用5个端口，其中有4个端口是动态的，所以如果服务器和客户端之间有iptables，就要先把这4个动态端口设置成静态的，查看iptables是否开启了，然后加入进防火墙规则里，需要修改的端口有如下四个（端口可以根据需求改，不一定就和我这一样）
 
 **2.编辑nfs配置文件**
+
     # vi /etc/sysconfig/nfs
 > LOCKD_TCPPORT=30001 #TCP锁使用端口
 LOCKD_UDPPORT=30002 #UDP锁使用端口
@@ -30,10 +31,12 @@ STATD_PORT=30004 #状态使用端口
     # service iptables reload
 	
 **3.创建测试文件**
+
     # mkdir /home/wwwroot/default/upload
     # touch /home/wwwroot/default/upload/test
 	
 **4.添加客户端机器**
+
     # vi /etc/exports
 
 把/home/wwwroot/default目录共享给192.168.44.13 主机，可以写主机名、域名等，使用默认参数(ro,sync,wdelay,root_squash)
@@ -51,6 +54,7 @@ STATD_PORT=30004 #状态使用端口
 - all_squash #屏蔽所有远程用户的权限
 
 **6.启动nfs服务**
+
     # service nfs start
     # service rpcbind start
     # chkconfig nfs on
