@@ -1,6 +1,7 @@
 **centos下安装nfs**
 
 **1.安装**
+
 nfs服务器ip：192.168.44.12
 
     # yum install nfs-utils rpcbind
