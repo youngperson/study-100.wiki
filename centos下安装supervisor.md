@@ -21,6 +21,7 @@
     #supervisord -c /etc/supervisord.conf
 	
 **3.修改配置文件(supervisord.conf）**
+
 如果修改了 /etc/supervisord.conf ,需要执行 #supervisorctl reload 来重新加载配置文件，否则不会生效
 
     supervisord 是启动supervisor 
