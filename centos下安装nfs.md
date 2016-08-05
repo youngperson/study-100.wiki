@@ -60,3 +60,25 @@ STATD_PORT=30004 #状态使用端口
     # service rpcbind start
     # chkconfig nfs on
     # chkconfig rpcbind on
+
+
+------------
+
+**1.客户端安装nfs**
+    # yum install nfs-utils
+	
+**2.挂载**
+
+查看挂载的情况
+	# mount -l
+	
+挂载nfs服务器的共享目录到/home/wwwroot/default/
+    # mount -t nfs 192.168.44.12:/home/wwwroot/default/upload  /home/wwwroot/default/upload
+
+取消挂载
+	# umount  -l /home/wwwroot/default/upload
+	
+**3.开机自动挂载,添加在客户端机器**
+     # echo "192.168.44.12:/home/wwwroot/default/upload  /home/wwwroot/default/upload nfs defaults 0 0" >> /etc/fstab
+	 
+其它的客户端的nfs安装一样，并且需要在nfs服务器的/etc/exports下新增下ip。
