@@ -20,18 +20,13 @@ STATD_PORT=30004 #状态使用端口
 除了以上四个端口要通过iptables，还有nfs协议端口2049以及rpc的111端口，这样才能顺利的使用nfs服务
 
     # vi /etc/sysconfig/iptables
-> 
--A INPUT -p tcp -m tcp --dport 111 -j ACCEPT
 
--A INPUT -p tcp -m tcp --dport 2049 -j ACCEPT
-
--A INPUT -p tcp -m tcp --dport 3001 -j ACCEPT
-
--A INPUT -p tcp -m tcp --dport 3002 -j ACCEPT
-
--A INPUT -p tcp -m tcp --dport 3003 -j ACCEPT
-
--A INPUT -p tcp -m tcp --dport 3004 -j ACCEPT
+>     -A INPUT -p tcp -m tcp --dport 111 -j ACCEPT
+    -A INPUT -p tcp -m tcp --dport 2049 -j ACCEPT
+    -A INPUT -p tcp -m tcp --dport 3001 -j ACCEPT
+    -A INPUT -p tcp -m tcp --dport 3002 -j ACCEPT
+    -A INPUT -p tcp -m tcp --dport 3003 -j ACCEPT
+    -A INPUT -p tcp -m tcp --dport 3004 -j ACCEPT
 
     # service iptables reload
 	
