@@ -1,5 +1,3 @@
-**深入理解javascript原型和闭包（2）——函数和对象的关系**
-
 函数就是对象的一种，因为通过instanceof函数可以判断。
 
     var fn = function () { };
