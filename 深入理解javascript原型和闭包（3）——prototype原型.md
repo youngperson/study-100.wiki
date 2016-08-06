@@ -1,5 +1,3 @@
-**深入理解javascript原型和闭包（3）——prototype原型**
-
 javascript默认的给函数一个属性prototype，每个函数都有一个默认的属性叫做prototype。这个**prototype的属性值是一个对象**（属性的集合，再次强调！）
    
     function fn1(){}
