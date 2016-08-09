@@ -34,3 +34,22 @@ ab是Apache自带的压力测试工具，非常小巧，可惜的是在mac下面
 	ab --help
 
 ------------
+
+**siege**
+
+siege是我解决ab该死的 apr_socket_recv: Connection reset by peer (54) 错误时发现的一个好工具，不得不说这工具真心好，用法和webbench一样，但是信息全面很多。
+
+安装：
+
+	# wget http://download.joedog.org/siege/siege-4.0.2.tar.gz
+	# tar zxvf siege-4.0.2.tar.gz
+	# cd siege-4.0.2
+	# ./configure --prefix=/usr/local/siege --mandir=/usr/local/man
+	# make && make install 
+
+用法：
+	
+	# /usr/local/siege/bin/siege -c 并发数 -t 运行测试时间 URL
+	# /usr/local/siege/bin/siege -c 1000 -t 5s http://www.9douyu.com/
+
+这里要注意的是-t后面的时间要带单位，s表示秒，如果不带，就是分钟，分钟的单位，还是挺长的，所以要注意一下。
