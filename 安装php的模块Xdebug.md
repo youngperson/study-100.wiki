@@ -39,3 +39,13 @@
 在phpinfo里查看是否有xdebug模块，或者
 
 	# /usr/bin/php -m | grep xdebug
+
+
+**应用**
+
+查看xdebug模块有哪些可用函数，放入实际项目中进行使用
+
+    <?php
+    //phpinfo();
+    echo '<pre>';
+    print_r(get_extension_funcs("xdebug"));
