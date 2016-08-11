@@ -12,9 +12,11 @@
     [Xdebug]
     zend_extension=xdebug.so
     xdebug.profiler_enable = On                     ;临时跟踪信息输出
-    xdebug.trace_output_dir="/home/wwwlogs/xdebug.log"       ;xdebug 的数据文件目录
-    xdebug.profiler_output_dir="/home/wwwlogs/xdebug.log"    ;xdebug 的数据文件目录
-    xdebug.auto_trace = On                          ;开启自动跟踪,该功能可以在你指定的目录中将函数调用的监测信息以文件的形式输出
+    xdebug.trace_output_dir="/tmp/xdebug"       ;xdebug 的数据文件目录,注意该目录的权限
+    xdebug.trace_output_name="xdebug-trace.log"
+    xdebug.profiler_output_dir="/tmp/xdebug"    ;xdebug 的数据文件目录,注意该目录的权限
+    xdebug.profiler_output_name="xdebug-profiler.log"
+    xdebug.auto_trace = On                          ;开启自动跟踪,每访问一次url都会产生日志文件,如果没有产生请设置下文件权限
     xdebug.show_exception_trace = On                ;开启异常跟踪
     xdebug.remote_autostart = On                    ;开启远程调试自动启动
     xdebug.remote_enable = On                       ;开启远程调试[ 允许远程IDE调试 ]
