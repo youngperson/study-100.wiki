@@ -111,3 +111,24 @@ rsync服务器启动方式
 
 	netstat -an | grep 873
 	
+
+**rsync客户端**
+
+	# 安装客户端
+	# yum -y install rsync
+	# 同步命令
+	# -a 参数，相当于-rlptgoD
+	#   -r 是递归 -l 是链接文件，意思是拷贝链接文件；-p 表示保持文件原有权限
+	#   -t 保持文件原有时间；-g 保持文#件原有用户组；-o 保持文件原有属主；-D 相当于块设备文件
+	# -z 传输时压缩；
+	# -P 传输进度；
+	# -v 传输时的进度等信息，和-P有点关系，自己试试。可以看文档；
+	# 同步
+	# rsync -avzP phper1021@192.168.44.13::mysqlData /tmp/test
+	# 客户端数据和服务器端数据保持一致，会删除在客户端目录里但是不在服务器模块里的文件(夹)
+	# rsync -avzP  --delete phper1021@192.168.44.13::mysqlData /tmp/test
+	# 指定传输时候的密码文件，密码文件权限 600
+	# vi /tmp/phper1021.password       #输入密码
+	# chmod 600 /tmp/phper1021.password
+	# rsync -avzP  --delete  --password-file=/tmp/phper1021.password  phper1021@192.168.44.13::mysqlData /tmp/test
+
