@@ -85,7 +85,7 @@
 	path = /tmp/code
 	list=no
 	auth users = lamper1021
-        secrets file=/etc/rsyncd/rsyncd.secrets
+      secrets file=/etc/rsyncd/rsyncd.secrets
 
 **编辑密码文件 rsyncd.secrets**
 
