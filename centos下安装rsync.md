@@ -74,8 +74,6 @@
     ignore errors
     #模块验证用户名称，可使用空格或者逗号隔开多个用户名
     auth users = phper1021
-    #模块验证密码文件 可放在全局配置里
-    secrets file=/etc/rsyncd/rsyncd.secrets
     #注释
     comment = some description about this moudle
     #排除目录，多个之间使用空格隔开
@@ -85,7 +83,6 @@
 	path = /tmp/code
 	list=no
 	auth users = lamper1021
-      secrets file=/etc/rsyncd/rsyncd.secrets
 
 **编辑密码文件 rsyncd.secrets**
 
