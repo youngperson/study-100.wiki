@@ -87,9 +87,9 @@
 	auth users = lamper1021
 
 **编辑密码文件 rsyncd.secrets**
-
-	phper1021:123456             #格式   用户名:口令
-	lamper1021:123456           #该用户不要求是系统用户
+        #格式   用户名:口令，不要求是系统用户
+	phper1021:123456
+	lamper1021:123456
 
 **启动rsync服务**
 
