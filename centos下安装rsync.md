@@ -44,7 +44,7 @@
     #只写
     write only = no
     #允许访问rsyncd服务的ip，ip端或者单独ip之间使用空格隔开
-    hosts allow = 192.168.0.12/255.255.255.0 192.168.44.11
+    hosts allow = 192.168.44.12 192.168.44.11
     #不允许访问rsyncd服务的ip，*是全部(不涵盖在hosts allow中声明的ip，注意和hosts allow的先后顺序)
     hosts deny = *
     #客户端最大连接数
