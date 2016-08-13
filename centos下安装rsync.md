@@ -30,7 +30,7 @@
     #    address 守护进程监听的本机ip，由xinetd允许rsyncd时忽略此参数
     pid file = /usr/local/var/run/rsyncd.pid
     port = 873
-    # address = 192.168.44.13
+    address = 192.168.44.13
     #rsyncd 守护进程运行系统用户全局配置，也可在具体的块中独立配置,
     uid = root
     gid = root
@@ -42,7 +42,7 @@
     #只写
     write only = no
     #允许访问rsyncd服务的ip，ip端或者单独ip之间使用空格隔开
-    hosts allow = 192.168.0.12/255.255.255.0 192.168.44.13
+    hosts allow = 192.168.0.12/255.255.255.0 192.168.44.11
     #不允许访问rsyncd服务的ip，*是全部(不涵盖在hosts allow中声明的ip，注意和hosts allow的先后顺序)
     hosts deny = *
     #客户端最大连接数
