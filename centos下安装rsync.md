@@ -109,6 +109,7 @@ rsync服务器启动方式
 	# iptables -A INPUT -p tcp -m state --state NEW  -m tcp --dport 873 -j ACCEPT
 
 xinetd运行方式
+
 	#xinetd的rsync配置文件是/etc/xinetd.d/rsync，需要编辑此文件修改一个参数,显式的指定rsyncd服务的配置文件
 	# vi /etc/xinetd.d/rsync
 	# server_args     = --daemon --config=/etc/rsyncd/rsyncd.conf
