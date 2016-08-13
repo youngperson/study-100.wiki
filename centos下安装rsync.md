@@ -85,6 +85,7 @@
 	path = /tmp/code
 	list=no
 	auth users = lamper1021
+        secrets file=/etc/rsyncd/rsyncd.secrets
 
 **编辑密码文件 rsyncd.secrets**
 
@@ -131,4 +132,3 @@ rsync服务器启动方式
 	# vi /tmp/phper1021.password       #输入密码
 	# chmod 600 /tmp/phper1021.password
 	# rsync -avzP  --delete  --password-file=/tmp/phper1021.password  phper1021@192.168.44.13::mysqlData /tmp/test
-
