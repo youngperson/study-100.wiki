@@ -106,3 +106,8 @@ rsync服务器启动方式
 	#如果服务器开启了防火墙，必须保证端口能穿过防火墙
 	# iptables -A INPUT -p tcp -m state --state NEW  -m tcp --dport 873 -j ACCEPT
 
+
+查看rsync服务是否启动
+
+	netstat -an | grep 873
+	
