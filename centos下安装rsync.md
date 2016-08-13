@@ -31,6 +31,8 @@
     pid file = /usr/local/var/run/rsyncd.pid
     port = 873
     address = 192.168.44.13
+    #模块验证密码文件
+    secrets file=/etc/rsyncd/rsyncd.secrets
     #rsyncd 守护进程运行系统用户全局配置，也可在具体的块中独立配置,
     uid = root
     gid = root
