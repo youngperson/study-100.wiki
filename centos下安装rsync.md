@@ -98,3 +98,10 @@ rsync服务器启动方式
 1. rsync服务器负载比较高，则使用独立启动模式
 2. rsync服务器负责较低，使用xinetd运行方式
 
+独立启动模式
+	# /usr/bin/rsync --daemon --config=/etc/rsyncd/rsyncd.conf       #默认配置文件是/etc/rsyncd.conf，所以需要显式的指定配置文件
+	# nohup /usr/bin/rsync --daemon --config=/etc/rsyncd/rsyncd.conf    #假设使用putty，xshell终端操作,保证终端断开进程仍然执行
+	#为了保证开机时自动启动，需要手动加上面的命令(/usr/bin/rsync --daemon --config=/etc/rsyncd/rsyncd.conf)加入 /etc/rc.local 文件中
+	#如果服务器开启了防火墙，必须保证端口能穿过防火墙
+	# iptables -A INPUT -p tcp -m state --state NEW  -m tcp --dport 873 -j ACCEPT
+
