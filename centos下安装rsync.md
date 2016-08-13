@@ -1,0 +1,87 @@
+**rsync安装**
+
+什么是[rsync](https://zh.wikipedia.org/zh-cn/Rsync "rsync")
+
+首先，检查rsync是否安装,如果没有需要手动安装。
+
+    # rpm -qa|grep rsync   #检查是否安装过rsync，whereis rsync也可以
+    # yum install rsync       #如果未安装，使用yum安装rsync
+
+创建rsyncd服务的配置文件，默认安装后，在/etc目录下，并不存在rsyncd目录，需要手动创建配置文件目录。
+
+	# mkdir /etc/rsyncd
+
+在/etc/rsyncd目录下创建如下文件
+
+	# touch /etc/rsyncd/rsyncd.conf          #主配置文件
+	# touch /etc/rsyncd/rsyncd.secrets      #用户名密码文件，一组用户一行，用户名和密码使用 : 分割
+	# chmod 0600 /etc/rsyncd/rsyncd.secrets  #rsyncd服务的密码文件权限必须是600
+	# touch /etc/rsyncd/rsyncd.motd         #非必须，连接上rsyncd显示的欢迎信息，此文件可不创建
+	
+
+**编辑主配置文件 rsyncd.conf**
+
+    ######################################################################################################
+    #                      ******进程相关全局配置******
+    ######################################################################################################
+    # = 后面的值可根据自己的实际情况更改
+    #    pid file 守护进程pid文件
+    #    port 守护进程监听端口，可更改，由xinetd允许rsyncd时忽略此参数
+    #    address 守护进程监听的本机ip，由xinetd允许rsyncd时忽略此参数
+    pid file = /usr/local/var/run/rsyncd.pid
+    port = 873
+    # address = 192.168.44.13
+    #rsyncd 守护进程运行系统用户全局配置，也可在具体的块中独立配置,
+    uid = root
+    gid = root
+    #允许 chroot，提升安全性，客户端连接模块，首先chroot到模块path参数指定的目录下
+    #chroot为yes时必须使用root权限，且不能备份path路径外的链接文件
+    use chroot = yes
+    #只读
+    read only = no
+    #只写
+    write only = no
+    #允许访问rsyncd服务的ip，ip端或者单独ip之间使用空格隔开
+    hosts allow = 192.168.0.12/255.255.255.0 192.168.44.13
+    #不允许访问rsyncd服务的ip，*是全部(不涵盖在hosts allow中声明的ip，注意和hosts allow的先后顺序)
+    hosts deny = *
+    #客户端最大连接数
+    max connections = 5
+    #欢迎文件路径，可选的
+    #motd file = /etc/rsyncd/rsyncd.motd
+    #日志相关
+    #    log file 指定rsync发送消息日志文件，而不是发送给syslog，如果不填这个参数默认发送给syslog
+    #    transfer logging 是否记录传输文件日志
+    #    log format 日志文件格式，格式参数请google
+    #    syslog facility rsync发送消息给syslog时的消息级别，
+    #    timeout连接超时时间
+    log file = /usr/local/logs/rsyncd.log
+    transfer logging = yes
+    log format = %t %a %m %f %b
+    syslog facility = local3
+    timeout = 300
+    
+    ######################################################################################################
+    #                      ******模块配置(多个)******
+    ######################################################################################################
+    #模块 模块名称必须使用[]环绕，比如要访问mysqlData,则地址应该是mysqlDatauser@192.168.1.2::mysqlData
+    [mysqlData]
+    #模块根目录，必须指定
+    path=/home/mysql201608/
+    #是否允许列出模块里的内容
+    list=yes
+    #忽略错误
+    ignore errors
+    #模块验证用户名称，可使用空格或者逗号隔开多个用户名
+    auth users = phper1021
+    #模块验证密码文件 可放在全局配置里
+    secrets file=/etc/rsyncd/rsyncd.secrets
+    #注释
+    comment = some description about this moudle
+    #排除目录，多个之间使用空格隔开
+    exclude = test1/ test2/
+	
+	[codeTmp]
+	path = /tmp/code
+	list=no
+	auth users = lamper1021
