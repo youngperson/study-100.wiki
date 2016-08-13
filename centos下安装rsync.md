@@ -108,6 +108,16 @@ rsync服务器启动方式
 	#如果服务器开启了防火墙，必须保证端口能穿过防火墙
 	# iptables -A INPUT -p tcp -m state --state NEW  -m tcp --dport 873 -j ACCEPT
 
+xinetd运行方式
+	#xinetd的rsync配置文件是/etc/xinetd.d/rsync，需要编辑此文件修改一个参数,显式的指定rsyncd服务的配置文件
+	# vi /etc/xinetd.d/rsync
+	# server_args     = --daemon --config=/etc/rsyncd/rsyncd.conf
+	# chkconfig rsync on
+	# service xinetd restart
+	#如果执行 service xinetd restart 发现 xinetd: unrecognized service 则未安装xinetd服务
+	#执行 yum install xinetd 安装 xinetd服务
+	#安装之后启动 xinetd服务(service xinetd start)
+
 
 查看rsync服务是否启动
 
