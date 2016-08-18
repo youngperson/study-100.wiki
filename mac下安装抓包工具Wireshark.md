@@ -7,7 +7,7 @@ Wireshark已经用Qt重写，如果你有Homebrew，那么只需要
 使用方法
 GUI界面的Wireshark：
 
-	wireshark-qt
+	wireshark
 	
 如果需要命令行版本：
 	
