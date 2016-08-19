@@ -13,4 +13,5 @@ GUI界面的Wireshark：
 	
 	tshark 
 
-如果运行错误，加上sudo试试
+如果运行错误，加上sudo试试。
+说明：以上安装完，只能抓取http的数据，抓取https的需要设置。
