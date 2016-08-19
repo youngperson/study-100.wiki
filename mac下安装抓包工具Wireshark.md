@@ -1,6 +1,6 @@
 Wireshark已经用Qt重写，如果你有Homebrew，那么只需要
 
-	brew install wireshark --with-qt
+	sudo brew install wireshark --with-qt
 	
 然后跟着指令来，直到装好。
 
