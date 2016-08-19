@@ -12,3 +12,5 @@ GUI界面的Wireshark：
 如果需要命令行版本：
 	
 	tshark 
+
+如果运行错误，加上sudo试试
