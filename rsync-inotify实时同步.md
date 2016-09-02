@@ -22,3 +22,8 @@ inotify-tools是为linux下inotify文件监控工具提供的一套C的开发接
 	# make install  #安装,安装好后的命令在/usr/local/inotify/bin/目录下
 
 
+**inotifywait使用示例**
+
+	#持续监听/tmp目录及其子目录的文件变化，监听事件包括文件被修改、删除、创建、移动、属性更改，显示到屏幕。执行完上面的命令后，在/tmp下创建或修改文件都会有信息输出：
+	# /usr/local/inotify/bin/inotifywait  -mrq --timefmt '%Y/%m/%d-%H:%M:%S' --format '%T %w %f'  -e modify,delete,create,move,attrib /tmp/  
+
