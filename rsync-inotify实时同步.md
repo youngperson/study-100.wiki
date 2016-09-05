@@ -36,6 +36,7 @@ inotify-tools是为linux下inotify文件监控工具提供的一套C的开发接
 - r -- 递归
 - q -- 静默模式
 - e -- 指定你要同步的事件
+
 modify 修改
 delete 删除
 create 创建
