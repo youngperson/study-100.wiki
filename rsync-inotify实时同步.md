@@ -48,3 +48,20 @@ attire 属性）
 **创建排除在外不同步的文件列表**
 
 排除不需要同步的文件或目录有两种做法，第一种是inotify监控整个目录，在rsync中加入排除选项，简单；第二种是inotify排除部分不监控的目录，同时rsync中也要加入排除选项，可以减少不必要的网络带宽和CPU消耗。我们选择第二种。
+
+**inotifywait排除**
+
+inotifywait排除监控目录有--exclude <pattern>和--fromfile <file>两种格式，并且可以同时使用，但主要前者可以用正则，而后者只能是具体的目录或文件。
+
+	--exclude   #排除的格式比较复杂，必须使用正则。
+	#如--exclude '(.*/*\.log|.*/*\.swp)$|^/tmp/src/mail/(2014|201.*/cache.*)'，
+	#表示排除/tmp/src/mail/以下的2014目录，和所有201*目录下的带cache的文件或目录，以及/tmp/src目录下所有的以.log或.swp结尾的文件。 
+	
+	--fromfile  #设置文件的格式，只能用绝对路径，不能使用诸如*正则表达式去匹配，@表示排除。
+	#如vi /tmp/fromfile.lst
+	/tmp/src/pdf         #需要同步的目录
+	@/tmp/src/2014   #不需要同步的目录
+
+**rsync排除**
+
+使用inotifywait排除监控目录的情况下，必须同时使用rsync排除对应的目录，否则只要有触发同步操作，必然会导致不该同步的目录也会同步。与inotifywait类似，rsync的同步也有--exclude和--exclude-from两种写法。
