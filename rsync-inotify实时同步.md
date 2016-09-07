@@ -63,4 +63,68 @@ inotifywait排除监控目录有--exclude <pattern>和--fromfile <file>两种格
 
 **rsync排除**
 
-使用inotifywait排除监控目录的情况下，必须同时使用rsync排除对应的目录，否则只要有触发同步操作，必然会导致不该同步的目录也会同步。与inotifywait类似，rsync的同步也有--exclude和--exclude-from两种写法。
+使用inotifywait排除监控目录的情况下，必须同时使用rsync排除对应的目录，否则只要有触发同步操作，必然会导致不该同步的目录也会同步。与inotifywait类似，rsync的同步也有--exclude和--exclude-from两种写法。使用--exclude-from=FILE时，排除文件FILE用绝对路径，但FILE里面的内容请用相对路径
+
+**同步脚本**
+
+	#=========/tmp/rsync.sh==============#
+	#variables
+	current_date=$(date +%Y%m%d_%H%M%S)
+	#客户端需要监控的目录
+	source_path=/tmp/src/
+	log_file=/var/log/rsync_client.log
+	
+	#rsync
+	#服务器地址
+	rsync_server=192.168.44.13 
+	#需要在服务器在添加一个用户和对应的模块，添加一行密码文件，创建相应的用户和密码
+	#在服务器上创建好模块对应的目录
+	rsync_user=saturn
+	#用户对应的密码文件,注意需要给600权限
+	rsync_pwd=/etc/rsync_client.pwd
+	rsync_module=logs
+	#INOTIFY排除不需要监听的文件
+	INOTIFY_EXCLUDE='(.*/*\.log|.*/*\.swp)$|^/tmp/src/mail/(2014|20.*/.*che.*)'
+	#RSYNC排除不需要同步的文件
+	RSYNC_EXCLUDE='/etc/rsyncd.d/rsync_exclude.lst'
+	
+	#rsync client pwd check
+		if [ ! -e ${rsync_pwd} ];then
+		echo -e "rsync client passwod file ${rsync_pwd} does not exist!"
+		exit 0
+	fi
+	
+	#inotify_function
+	inotify_fun(){
+		/usr/local/inotify/bin/inotifywait -mrq --timefmt '%Y/%m/%d-%H:%M:%S' --format '%T %w %f' --exclude ${INOTIFY_EXCLUDE}  -e modify,delete,create,move,attrib ${source_path} | while read file
+		  do
+			  /usr/bin/rsync -auvrtzopgP --exclude-from=${RSYNC_EXCLUDE} --progress --bwlimit=200 --password-file=${rsync_pwd} ${source_path} ${rsync_user}@${rsync_server}::${rsync_module} 
+		  done
+	}
+
+	#inotify log
+	inotify_fun >> ${log_file} 2>&1 &
+	#==============================#
+	
+	#=============/etc/rsync_client.pwd===========#
+	#====在客户端设置需要同步的模块用户对应的密码=====#
+	123456
+	
+	#=============/etc/rsyncd.d/rsync_exclude.lst===========#
+	mail/2014/
+	mail/201*/201*/201*/.??*
+	mail??*
+	src/*.html*
+	src/js/
+	src/ext3/
+	src/2014/20140[1-9]/
+	src/201*/201*/201*/.??*
+	membermail/
+	membermail??*
+	membermail/201*/201*/201*/.??*
+	#==============================#
+	
+**测试**
+	
+	# 多创建些目录试试看,可以使用supervisor监控这个脚本运行的进程
+	bash /tmp/rsync.sh
