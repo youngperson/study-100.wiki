@@ -1,4 +1,4 @@
-在目标服务器上192.168.44.13安装Inotify-tools工具，实时触发rsync进行同步到其它机器上，inotify是一种强大的、细粒度的、异步的文件系统事件监控机制。(参考之前的rsync文章)
+在客户端服务器上安装Inotify-tools工具，实时触发rsync进行同步到其它机器上，inotify是一种强大的、细粒度的、异步的文件系统事件监控机制。（之前的rsync同步，服务机器是192.168.44.13。我们是在客户端机器主动拉取服务器的数据，现在在客户端我们主动推送数据到服务器）
 
 **查看服务器内核是否支持inotify**
 
@@ -21,7 +21,6 @@ inotify-tools是为linux下inotify文件监控工具提供的一套C的开发接
 	# make  #编译
 	# make install  #安装,安装好后的命令在/usr/local/inotify/bin/目录下
 
-
 **inotifywait使用示例**
 
 	#持续监听/tmp目录及其子目录的文件变化，监听事件包括文件被修改、删除、创建、移动、属性更改，显示到屏幕。执行完上面的命令后，在/tmp下创建或修改文件都会有信息输出：
@@ -36,10 +35,10 @@ inotify-tools是为linux下inotify文件监控工具提供的一套C的开发接
 - r -- 递归
 - q -- 静默模式
 - e -- 指定你要同步的事件
-（modify 修改
+modify 修改
 delete 删除
 create 创建
-attire 属性）
+attrib 属性
 
 **rsync组合inotify-tools完成实时同步**
 
