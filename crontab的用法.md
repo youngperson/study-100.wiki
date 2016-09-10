@@ -1,0 +1,43 @@
+**crontab是什么**
+
+crontab命令常见于Unix和类Unix的操作系统之中,用于设置周期性被执行的指令。「crontab」一词来源于希腊语chronos(χρνο),原意是时间.
+
+**crontab配置文件的语法**
+
+	意义	分钟		小时		日期		月份		星期		命令
+	范围	0-59	   0-23	   1-31	   1-12	    0-7	  command
+
+其中星期取值为0和7时均代表星期日,
+前五栏除了可以取上表中的这些值外,还可以取下面这些特殊参数:
+
+特殊字符	代表的意义
+	 *   |代表任何时刻均可执行.
+	,    |代表分隔时段,例如要在3:00和6:00两个时刻执行命令:```0 3,6 * * * command```
+	-    |代表范围,例如要在8:20,9:20,10:20三个时刻执行命令:```20 8-10 * * * command```
+	/n  |代表间隔,例如每10分钟执行一次命令:```*/10 * * * * command```
+
+注意时间与星期不能同时设置,例如下面就是一个错误的写法:
+30 12 11 9 5 command
+
+此时,系统可能会判定在每周五执行该命令,也可能判定在每年的9月11日执行该命令,而非在9月11日且为周五才去执行命令.
+
+**crontab服务**
+
+	service crond status	    查看crontab服务状态
+	service crond start	      启动crontab服务
+	service crond stop	      关闭crontab服务
+	service crond restart	   重启crontab服务
+	service crond reload	    重载crontab服务配置
+
+**测试**
+
+crond服务的监控间隔为1分钟,因此cron会每分钟去读取一次/etc/crontab 与 /var/spool/cron 里面的数据内容.只要你编辑完 /etc/crontab 这个文件，并且将他储存之后，那么 cron 的配置就会自动的运行了!
+
+	crontab -e
+	#写入下面的内容
+	* * * * * date > /tmp/demo1   
+	* * * * * date > /tmp/demo2
+	#重启服务
+	service crond restart
+
+查看/tmp/demo1 /tmp/demo2 会有数据
