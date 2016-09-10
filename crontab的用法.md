@@ -24,9 +24,9 @@ crontab命令常见于Unix和类Unix的操作系统之中,用于设置周期性�
 **crontab服务**
 
 	service crond status	    查看crontab服务状态
-	service crond start	      启动crontab服务
-	service crond stop	      关闭crontab服务
-	service crond restart	   重启crontab服务
+	service crond start	    启动crontab服务
+	service crond stop	    关闭crontab服务
+	service crond restart	    重启crontab服务
 	service crond reload	    重载crontab服务配置
 
 **测试**
