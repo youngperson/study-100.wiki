@@ -7,3 +7,5 @@
 	# quit    #退出mysql
 	# /etc/init.d/mysql restart   #重启mysql
 	# mysql -u root -p    #输入新密码进行登录
+
+mysql5.7以上，以上方法不适用。
