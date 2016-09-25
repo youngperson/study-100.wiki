@@ -41,5 +41,7 @@ Marvel是一个插件，可在Elasticsearch目录中运行以下命令来下载�
 	#在前台运行Elasticsearch,不能以root用户运行会报错。如果想在后台以守护进程模式运行,添加-d参数。
 	/usr/local/src/elasticsearch-2.4.0/bin/elasticsearch 
 
-	#打开另一个终端进行测试,可以看到json串。说明你的ELasticsearch集群已经启动并且正常运行，接下来我们可以开始各种实验了
+	#打开另一个终端进行测试,可以看到json串。
+        #如果elasticsearch启动了多个得kill掉保证只有1个,不然会影响实验。
+        #说明你的ELasticsearch集群已经启动并且正常运行，接下来我们可以开始各种实验了
 	curl 'http://localhost:9200/?pretty'
