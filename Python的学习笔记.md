@@ -61,3 +61,52 @@
 
 
 ------------
+
+	# -*- coding:utf-8 -*-
+	#购物车程序
+	money = raw_input("请输入你拥有的现金:")
+	goods_list = {'Iphone':5500,'Mac':9900,'Coffee':55,'Python':4800,'Pad':3999}
+	buy_list = {}
+	left_money = 0
+	cost_money = 0
+	while True:
+		print '========商品列表========='
+		for goods in  goods_list:
+			print goods,(goods_list[goods])
+		print '========================'
+
+		goods = raw_input("请输入商品名字进行购买\quit:")
+
+		if len(buy_list)==0:
+			left_money = money
+
+		if goods_list.has_key(goods):
+			cost_money += goods_list[goods]
+			if cost_money<int(money):
+				left_money = int(money)-cost_money  
+
+				#计数
+				if buy_list.has_key(goods):
+					buy_list[goods] += 1 
+				else:
+					buy_list[goods] = 1
+
+				print '当前剩余金额:%s'%left_money
+			else:
+				print '当前剩余金额:%s'%left_money
+				print '余额不足!'
+				print '======已购买商品列表======'
+				for goods in  buy_list:
+					print '%sx%s'%(goods,buy_list[goods])
+				print '========================'
+				break;
+		elif(goods=='quit'):
+			print '当前剩余金额:%s'%left_money
+			print '======已购买商品列表======'
+			for goods in  buy_list:
+				print '%s x %s'%(goods,buy_list[goods])
+			print '========================'
+			break
+		else:    
+			print '商品还未上架'
+			continue
