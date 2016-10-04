@@ -1,7 +1,7 @@
 	涉及到中文的时候在代码第一行加上utf-8编码
 	'''xxxxx'''，'''可以做多行注释或者是格式化输出
 	导入模块： import 模块名 as 别名、from 模块名1 import 模块名2（import sys、from sys import argv）
-	 列表就是php中的数组，元组是常量数组(不可修改)
+	列表就是php中的数组，元组是常量数组(不可修改)，字典是php中的关联数组
 	 
 
 
