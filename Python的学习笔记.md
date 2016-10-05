@@ -2,6 +2,8 @@
 	'''xxxxx'''，'''可以做多行注释或者是格式化输出
 	导入模块： import 模块名 as 别名、from 模块名1 import 模块名2（import sys、from sys import argv）
 	列表就是php中的数组，元组是常量数组(不可修改)，字典是php中的关联数组
+	要把文件夹当包用需要__init__.py文件，是否为主文件if __name__ == '__main__'
+	
 	 
 
 
@@ -110,3 +112,6 @@
 		else:    
 			print '商品还未上架'
 			continue
+
+
+------------
