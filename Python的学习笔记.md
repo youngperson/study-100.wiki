@@ -115,3 +115,34 @@
 
 
 ------------
+
+	# -*- coding:utf-8 -*-
+	#6位验证码生成
+	import random
+	code = []
+	for i in range(6):
+		if i == random.randint(1,5):
+			code.append(str(random.randint(1,5)))
+		else:
+			temp = random.randint(65,90)
+			code.append(chr(temp))
+	print ''.join(code)
+	
+	
+
+------------
+
+	# -*- coding:utf-8 -*-
+	#md5加密
+	import hashlib
+	str = 'admin'
+	hash = hashlib.md5()
+	hash.update(str)
+	print hash.hexdigest()
+	print hash.digest()
+
+
+------------
+
+
+
