@@ -144,5 +144,19 @@
 
 ------------
 
+	# -*- coding:utf-8 -*-
+	#反射的应用
+	data = raw_input('请输入地址:')
+	array = data.split('/')
+
+	userspance =  __import__('backend.' + array[0])
+	model = getattr(userspance,array[0])
+	func = getattr(model,array[1])
+	func()
+
+
+------------
+
+
 
 
