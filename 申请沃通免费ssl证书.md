@@ -8,7 +8,7 @@ SSL(Secure Sockets Layer 安全套接层),及其继任者传输层安全（Trans
 
 **2.申请**
 
-https://buy.wosign.com/free/#ssl 打开这个地址进行申请，填写您要申请的域名地址，这里我们以phpmap.club做申请测试。
+https://buy.wosign.com/ProductList.html 打开这个地址进行申请，选择免费的客户端证书，填写您要申请的域名地址，这里我们以phpmap.club做申请测试。
 
 **3.验证域名**
 
