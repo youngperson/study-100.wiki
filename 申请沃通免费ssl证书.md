@@ -15,7 +15,7 @@ https://buy.wosign.com/free/#ssl 打开这个地址进行申请，填写您要�
 申请完毕以后我们要进行域名验证。
 https://www.startssl.com/Validate/DomainValidate
 
-**4.申请提交成功 **
+**4.申请提交成功**
 
 等待接收域名证书。
 
