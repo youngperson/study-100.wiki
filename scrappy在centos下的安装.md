@@ -90,6 +90,7 @@ Scrapy 使用了 Twisted 异步网络库来处理网络通讯，故需要安装 
 	[pip install 命令行]
 	pip install -i https://pypi.tuna.tsinghua.edu.cn/simple lxml
 
+
 2. 设置easy_install和pip的配置文件，永久设置pypi镜像源，命令行就不用-i参数了
 easy_install的配置文件 ~/.pydistutils.cfg 在其中添加如下配置：
 
