@@ -84,6 +84,7 @@ Scrapy 使用了 Twisted 异步网络库来处理网络通讯，故需要安装 
 
 1. 命令行安装时临时使用pypi镜像，即：添加 -i https://pypi.tuna.tsinghua.edu.cn/simple 参数即可
 
+
 	[easy_install 命令行]
 	easy_install -i https://pypi.tuna.tsinghua.edu.cn/simple pip
 	[pip install 命令行]
@@ -92,8 +93,10 @@ Scrapy 使用了 Twisted 异步网络库来处理网络通讯，故需要安装 
 2. 设置easy_install和pip的配置文件，永久设置pypi镜像源，命令行就不用-i参数了
 easy_install的配置文件 ~/.pydistutils.cfg 在其中添加如下配置：
 
+
 	[easy_install]
 	index_url = https://pypi.tuna.tsinghua.edu.cn/simple
+
 
 pip的配置文件 ~/.pip/pip.conf （可能需要创建.pip目录及pip.conf文件），在其中添加如下配置：
 
