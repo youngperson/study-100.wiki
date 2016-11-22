@@ -82,26 +82,20 @@ Scrapy 使用了 Twisted 异步网络库来处理网络通讯，故需要安装 
 
 使用easy_install和pip可以让python的模块的安装和管理变得非常方便。我一般在新的Linux系统上，先easy_install pip然后就用pip安装其他的模块了。 不过，在国内用官方的[pypi源](https://pypi.python.org/simple "pypi源")一般比较慢，甚至偶尔会直接连接timeout，所以很有必要使用pypi的国内镜像。
 
-1. 命令行安装时临时使用pypi镜像，即：添加 -i https://pypi.tuna.tsinghua.edu.cn/simple 参数即可
+1.命令行安装时临时使用pypi镜像，即：添加 -i https://pypi.tuna.tsinghua.edu.cn/simple 参数即可
 
 
 	[easy_install 命令行]
-	
 	easy_install -i https://pypi.tuna.tsinghua.edu.cn/simple pip
-	
 	[pip install 命令行]
-	
 	pip install -i https://pypi.tuna.tsinghua.edu.cn/simple lxml
 
 
-2. 设置easy_install和pip的配置文件，永久设置pypi镜像源，命令行就不用-i参数了
+2.设置easy_install和pip的配置文件，永久设置pypi镜像源，命令行就不用-i参数了
 easy_install的配置文件 ~/.pydistutils.cfg 在其中添加如下配置：
 
-
 	[easy_install]
-	
 	index_url = https://pypi.tuna.tsinghua.edu.cn/simple
-
 
 pip的配置文件 ~/.pip/pip.conf （可能需要创建.pip目录及pip.conf文件），在其中添加如下配置：
 
