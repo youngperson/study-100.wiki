@@ -86,8 +86,11 @@ Scrapy 使用了 Twisted 异步网络库来处理网络通讯，故需要安装 
 
 
 	[easy_install 命令行]
+	
 	easy_install -i https://pypi.tuna.tsinghua.edu.cn/simple pip
+	
 	[pip install 命令行]
+	
 	pip install -i https://pypi.tuna.tsinghua.edu.cn/simple lxml
 
 
@@ -96,6 +99,7 @@ easy_install的配置文件 ~/.pydistutils.cfg 在其中添加如下配置：
 
 
 	[easy_install]
+	
 	index_url = https://pypi.tuna.tsinghua.edu.cn/simple
 
 
