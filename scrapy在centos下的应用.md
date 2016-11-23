@@ -9,3 +9,8 @@
 	scrapy crawl dmoz
 	cp /usr/lib64/python2.6/lib-dynload/_sqlite3.so /usr/local/lib/python2.7/sqlite3/
 
+
+**推荐另外2个php实现的采集工具**
+
+- [QueryList](https://doc.querylist.cc/site/index/doc/9 "QueryList") 
+- [curlmulti](https://github.com/ares333/php-curlmulti "curlmulti")
