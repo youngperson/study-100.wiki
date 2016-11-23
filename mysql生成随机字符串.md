@@ -1,4 +1,4 @@
-`set global log_bin_trust_function_creators = 1;
+> set global log_bin_trust_function_creators = 1;
 DROP FUNCTION IF EXISTS rand_string;
 DELIMITER $$
 CREATE FUNCTION rand_string(n INT)
@@ -17,4 +17,4 @@ DELIMITER ;
 
 select rand_string(32);
 
-`
+#改版上面的个数生成自己需要的长度
