@@ -1,5 +1,6 @@
 **关于redis、memcache、mongoDB
 **
+
 1.性能
 
 	都比较高，性能对我们来说应该都不是瓶颈。
