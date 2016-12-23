@@ -288,7 +288,9 @@ nginx的命令
 	cmake . -DCMAKE_INSTALL_PREFIX=/usr/local/webserver/mysql5.7 -DMYSQL_DATADIR=/usr/local/webserver/mysql5.7/data -DDOWNLOAD_BOOST=1 -DWITH_BOOST=/usr/local/src/boost_1_59_0 -DSYSCONFDIR=/etc -DWITH_INNOBASE_STORAGE_ENGINE=1 -DWITH_PARTITION_STORAGE_ENGINE=1 -DWITH_FEDERATED_STORAGE_ENGINE=1 -DWITH_BLACKHOLE_STORAGE_ENGINE=1 -DWITH_MYISAM_STORAGE_ENGINE=1 -DENABLED_LOCAL_INFILE=1 -DENABLE_DTRACE=0 -DDEFAULT_CHARSET=utf8mb4 -DDEFAULT_COLLATION=utf8mb4_general_ci -DWITH_EMBEDDED_SERVER=1
 	make && make install
 
+
 修改下/etc/my.cnf配置文件
+
 
 	vi /etc/my.cnf
 
@@ -378,6 +380,7 @@ nginx的命令
 	chkconfig mysqld on
 
 初始化数据库
+
 	chown -R mysql:mysql /usr/local/webserver/mysql5.7
 	/usr/local/webserver/mysql5.7/bin/mysqld --initialize-insecure --user=mysql --basedir=/usr/local/webserver/mysql5.7 --datadir=/usr/local/webserver/mysql5.7/data
 	#发现没有反应  试试,得出是 /usr/local/webserver/logs没有权限
