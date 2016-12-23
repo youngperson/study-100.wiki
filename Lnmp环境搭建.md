@@ -260,3 +260,68 @@ nginx的命令
 ------------
 
 **安装mysql**
+
+安装依赖
+
+	yum install gcc gcc-c++ cmake ncurses ncurses-devel -y
+	#5.7.5后，依赖boost工具，GEO支持
+	wget -O https://sourceforge.net/projects/boost/files/boost/1.59.0/boost_1_59_0.tar.gz
+	#解压，可选择安装或不安装；若不安装则在编译mysql时需添加参数制定boost目录
+	tar -zxvf boost_1_59_0.tar.gz -C /usr/local/
+
+创建mysql用户
+
+	groupadd mysql
+	useradd -r -g mysql -s /bin/false mysql
+
+下载源码，编译安装
+
+	wget http://dev.mysql.com/get/Downloads/MySQL-5.7/mysql-5.7.10.tar.gz
+	tar zxf mysql-5.7.10.tar.gz
+	cd mysql-5.7.10
+	cmake . -DCMAKE_INSTALL_PREFIX=/usr/local/webserver/mysql5.7 \
+       -DMYSQL_DATADIR=/usr/local/webserver/mysql5.7data \
+       -DDOWNLOAD_BOOST=1 \
+       -DWITH_BOOST= /usr/local/src/boost_1_59_0 \
+       -DSYSCONFDIR=/etc \
+       -DDEFAULT_CHARSET=utf8mb4 \
+       -DDEFAULT_COLLATION=utf8mb4_unicode_ci
+	make && make install
+	#进入指定的安装目录下面去
+	cd /usr/local/webserver/mysql5.7
+	chown -R mysql .
+	chgrp -R mysql .
+	#初始化: --initialize指将生成一个随机root密码；--initialize-insecure指不生成root密码
+	bin/mysqld --initialize-insecure --user=mysql --basedir=/usr/local/webserver/mysql5.7 --datadir=/usr/local/webserver/mysql5.7/data
+
+修改下/etc/my.cnf配置文件
+
+	[mysqld]
+	datadir=/usr/local/webserver/mysql5.7/data
+	socket=/var/lib/mysql/mysql.sock
+	user=mysql
+	# Disabling symbolic-links is recommended to prevent assorted security risks
+	symbolic-links=0
+
+	[mysqld_safe]
+	log-error=/usr/local/webserver/logs/mysqld.log
+	pid-file=/var/run/mysqld/mysqld.pid
+
+
+使用mysql的服务管理文件mysql.server配置mysql为系统服务
+
+	cd /usr/local/webserver/mysql5.7
+	cp support-files/mysql.server /etc/init.d/mysqld
+	chmod +x /etc/init.d/mysqld
+	chkconfig --add mysqld
+	chkconfig --level 345 on
+	chkconfig --list
+	ln -s /etc/rc.d/init.d/mysqld /etc/init.d/mysqld
+
+mysql的命令
+
+	service mysqld start
+	service mysqld status
+	service mysqld stop
+
+**整合mysql和php**
