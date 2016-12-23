@@ -263,7 +263,13 @@ nginx的命令
 
 安装依赖
 
-	yum install gcc gcc-c++ cmake ncurses ncurses-devel -y
+	#/etc/my.cnf改名为其它的
+	mv /etc/my.cnf /etc/my.cnf-bak
+	
+	yum -y install gcc gcc-c++ ncurses ncurses-devel cmake
+
+下载源码包
+
 	#5.7.5后，依赖boost工具，GEO支持
 	wget -O https://sourceforge.net/projects/boost/files/boost/1.59.0/boost_1_59_0.tar.gz
 	#解压，可选择安装或不安装；若不安装则在编译mysql时需添加参数制定boost目录
@@ -279,44 +285,103 @@ nginx的命令
 	wget http://dev.mysql.com/get/Downloads/MySQL-5.7/mysql-5.7.10.tar.gz
 	tar zxf mysql-5.7.10.tar.gz
 	cd mysql-5.7.10
-	cmake . -DCMAKE_INSTALL_PREFIX=/usr/local/webserver/mysql5.7 \
-       -DMYSQL_DATADIR=/usr/local/webserver/mysql5.7data \
-       -DDOWNLOAD_BOOST=1 \
-       -DWITH_BOOST= /usr/local/src/boost_1_59_0 \
-       -DSYSCONFDIR=/etc \
-       -DDEFAULT_CHARSET=utf8mb4 \
-       -DDEFAULT_COLLATION=utf8mb4_unicode_ci
+	cmake . -DCMAKE_INSTALL_PREFIX=/usr/local/webserver/mysql5.7 -DMYSQL_DATADIR=/usr/local/webserver/mysql5.7/data -DDOWNLOAD_BOOST=1 -DWITH_BOOST=/usr/local/src/boost_1_59_0 -DSYSCONFDIR=/etc -DWITH_INNOBASE_STORAGE_ENGINE=1 -DWITH_PARTITION_STORAGE_ENGINE=1 -DWITH_FEDERATED_STORAGE_ENGINE=1 -DWITH_BLACKHOLE_STORAGE_ENGINE=1 -DWITH_MYISAM_STORAGE_ENGINE=1 -DENABLED_LOCAL_INFILE=1 -DENABLE_DTRACE=0 -DDEFAULT_CHARSET=utf8mb4 -DDEFAULT_COLLATION=utf8mb4_general_ci -DWITH_EMBEDDED_SERVER=1
 	make && make install
-	#进入指定的安装目录下面去
-	cd /usr/local/webserver/mysql5.7
-	chown -R mysql .
-	chgrp -R mysql .
-	#初始化: --initialize指将生成一个随机root密码；--initialize-insecure指不生成root密码
-	bin/mysqld --initialize-insecure --user=mysql --basedir=/usr/local/webserver/mysql5.7 --datadir=/usr/local/webserver/mysql5.7/data
 
 修改下/etc/my.cnf配置文件
 
-	[mysqld]
-	datadir=/usr/local/webserver/mysql5.7/data
-	socket=/var/lib/mysql/mysql.sock
-	user=mysql
-	# Disabling symbolic-links is recommended to prevent assorted security risks
-	symbolic-links=0
+	vi /etc/my.cnf
 
-	[mysqld_safe]
-	log-error=/usr/local/webserver/logs/mysqld.log
-	pid-file=/var/run/mysqld/mysqld.pid
+	[client]
+	port = 3306
+	socket = /tmp/mysql.sock
+	default-character-set = utf8mb4
+	[mysqld]
+	port = 3306
+	socket = /tmp/mysql.sock
+	basedir = /usr/local/webserver/mysql5.7
+	datadir = /usr/local/webserver/mysql5.7/data
+	pid-file = /usr/local/webserver/mysql5.7/data/mysql.pid
+	user = mysql
+	bind-address = 0.0.0.0
+	server-id = 1
+	init-connect = 'SET NAMES utf8mb4'
+	character-set-server = utf8mb4
+	#skip-name-resolve
+	#skip-networking
+	back_log = 300
+	max_connections = 1000
+	max_connect_errors = 6000
+	open_files_limit = 65535
+	table_open_cache = 128
+	max_allowed_packet = 4M
+	binlog_cache_size = 1M
+	max_heap_table_size = 8M
+	tmp_table_size = 16M
+	read_buffer_size = 2M
+	read_rnd_buffer_size = 8M
+	sort_buffer_size = 8M
+	join_buffer_size = 8M
+	key_buffer_size = 4M
+	thread_cache_size = 8
+	query_cache_type = 1
+	query_cache_size = 8M
+	query_cache_limit = 2M
+	ft_min_word_len = 4
+	log_bin = mysql-bin
+	binlog_format = mixed
+	expire_logs_days = 30
+	log_error = /usr/local/webserver/logs/mysql-error.log
+	slow_query_log = 1
+	long_query_time = 1
+	slow_query_log_file = /usr/local/webserver/logs/mysql-slow.log
+	performance_schema = 0
+	explicit_defaults_for_timestamp
+	#lower_case_table_names = 1
+	skip-external-locking
+	default_storage_engine = InnoDB
+	#default-storage-engine = MyISAM
+	innodb_file_per_table = 1
+	innodb_open_files = 500
+	innodb_buffer_pool_size = 64M
+	innodb_write_io_threads = 4
+	innodb_read_io_threads = 4
+	innodb_thread_concurrency = 0
+	innodb_purge_threads = 1
+	innodb_flush_log_at_trx_commit = 2
+	innodb_log_buffer_size = 2M
+	innodb_log_file_size = 32M
+	innodb_log_files_in_group = 3
+	innodb_max_dirty_pages_pct = 90
+	innodb_lock_wait_timeout = 120
+	bulk_insert_buffer_size = 8M
+	myisam_sort_buffer_size = 8M
+	myisam_max_sort_file_size = 10G
+	myisam_repair_threads = 1
+	interactive_timeout = 28800
+	wait_timeout = 28800
+	[mysqldump]
+	quick
+	max_allowed_packet = 16M
+	[myisamchk]
+	key_buffer_size = 8M
+	sort_buffer_size = 8M
+	read_buffer = 4M
+	write_buffer = 4M
 
 
 使用mysql的服务管理文件mysql.server配置mysql为系统服务
 
-	cd /usr/local/webserver/mysql5.7
-	cp support-files/mysql.server /etc/init.d/mysqld
+	cp /usr/local/webserver/mysql5.7/support-files/mysql.server /etc/init.d/mysqld
 	chmod +x /etc/init.d/mysqld
 	chkconfig --add mysqld
-	chkconfig --level 345 on
-	chkconfig --list
-	ln -s /etc/rc.d/init.d/mysqld /etc/init.d/mysqld
+	chkconfig mysqld on
+
+初始化数据库
+	chown -R mysql:mysql /usr/local/webserver/mysql5.7
+	/usr/local/webserver/mysql5.7/bin/mysqld --initialize-insecure --user=mysql --basedir=/usr/local/webserver/mysql5.7 --datadir=/usr/local/webserver/mysql5.7/data
+	#发现没有反应  试试,得出是 /usr/local/webserver/logs没有权限
+	strace /usr/local/webserver/mysql5.7/bin/mysqld --initialize-insecure --user=mysql --basedir=/usr/local/webserver/mysql5.7 --datadir=/usr/local/webserver/mysql5.7/data
 
 mysql的命令
 
