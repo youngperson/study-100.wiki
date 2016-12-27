@@ -391,5 +391,3 @@ mysql的命令
 	service mysqld start
 	service mysqld status
 	service mysqld stop
-
-**整合mysql和php**
