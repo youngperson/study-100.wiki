@@ -194,10 +194,12 @@ nginx的命令
 	tar xf php-7.0.6.tar.bz2
 	cd php-7.0.6
 	
+	mkdir -p /usr/local/webserver/php7/etc
+	
 	./configure \
 	--prefix=/usr/local/webserver/php7 \
-	--exec-prefix=/usr/local/php7 \
-	--with-config-file-path=/usr/local/php7/etc \
+	--exec-prefix=/usr/local/webserver/php7 \
+	--with-config-file-path=/usr/local/webserver/php7/etc \
 	 --with-curl \
 	 --with-freetype-dir \
 	 --with-gd \
