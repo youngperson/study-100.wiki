@@ -246,7 +246,13 @@ nginx的命令
 
 	#php.ini-development 适合开发测试，如本地测试环境， php.ini-production拥有较高的安全性设定，适合服务器上线运营当产品。一般修改php.ini-production为php.ini，安全性更高，确保测试环境（本地）与正式环境（线上）一致
 	cp php.ini-production /usr/local/webserver/php7/etc/php.ini  
+	
 	cp /usr/local/webserver/php7/etc/php-fpm.conf.default  /usr/local/webserver/php7/etc/php-fpm.conf
+	vi /usr/local/webserver/php7/etc/php-fpm.conf
+	user = www #设置php-fpm运行账号为www
+	group = www #设置php-fpm运行组为www
+	pid = /var/run/php-fpm.pid #取消前面的分号
+	
 	cp /usr/local/webserver/php7/etc/php-fpm.d/www.conf.default /usr/local/webserver/php7/etc/php-fpm.d/www.conf
 	cp ./sapi/fpm/init.d.php-fpm  /etc/init.d/php-fpm
 
