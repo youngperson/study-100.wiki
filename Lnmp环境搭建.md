@@ -249,9 +249,9 @@ nginx的命令
 	
 	cp /usr/local/webserver/php7/etc/php-fpm.conf.default  /usr/local/webserver/php7/etc/php-fpm.conf
 	vi /usr/local/webserver/php7/etc/php-fpm.conf
-	user = www #设置php-fpm运行账号为www
-	group = www #设置php-fpm运行组为www
-	pid = /var/run/php-fpm.pid #取消前面的分号
+	#user = www #设置php-fpm运行账号为www
+	#group = www #设置php-fpm运行组为www
+	#pid = /var/run/php-fpm/php-fpm.pid #取消前面的分号
 	
 	cp /usr/local/webserver/php7/etc/php-fpm.d/www.conf.default /usr/local/webserver/php7/etc/php-fpm.d/www.conf
 	cp ./sapi/fpm/init.d.php-fpm  /etc/init.d/php-fpm
