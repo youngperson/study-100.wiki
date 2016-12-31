@@ -37,13 +37,13 @@ RRDtool 是使用 "C" 程序语言开发的，它保存收到的数据到 ".rrd"
 
 	vi /etc/snmp/snmpd.conf
 	#把view    systemview    included   .1.3.6.1.2.1.1修改为
-	view    systemview    included   .1.3.6.1.2.1
+	view    systemview    included   .1
 
-测试net-snmp
+测试net-snmp和rrdtool 
 
 	service snmpd start
-	snmpwalk -v 1 -c public localhost .1.3.6.1.2.1.1.1.0
-	#SNMPv2-MIB::sysDescr.0 = STRING: Linux vagrant-centos65.vagrantup.com 2.6.32-431.3.1.el6.x86_64 #1 SMP Fri Jan 3 21:39:27 UTC 2014 x86_64
+	snmpnetstat -v 2c -c public -Cna -Cp tcp 127.0.0.1
+	rrdtool 
 
 下载cacti
 
@@ -84,8 +84,9 @@ RRDtool 是使用 "C" 程序语言开发的，它保存收到的数据到 ".rrd"
 
 设置目录权限
 
-	useradd cactiuser
-	chown -R cactiuser rra/ log/
+	useradd cacti
+	groupadd cacti
+	chown -R cacti:cacti ./*
 
 
 配置计划任务
