@@ -64,3 +64,36 @@
 
 
 ------------
+
+**Memecached状态监控**
+
+- 状态信息
+
+		pid: memcached服务进程的进程ID
+		uptime: memcached服务从启动到当前所经过的时间，单位是秒。
+		time: memcached服务器所在主机当前系统的时间，单位是秒。
+		version: memcached组件的版本。
+		libevent:当前使用的libevent的版本
+		pointer_size：服务器所在主机操作系统的指针大小，一般为32或64.
+		curr_items：表示当前缓存中存放的所有缓存对象的数量。
+		total_items：表示从memcached服务启动到当前时间，系统存储过的所有对象的数量，包括目前已经从缓存中删除的对象。
+		bytes：表示系统存储缓存对象所使用的存储空间，单位为字节。
+		curr_connections：表示当前系统打开的连接数。
+		total_connections：表示从memcached服务启动到当前时间，系统打开过的连接的总数。
+		connection_structures：表示从memcached服务启动到当前时间，被服务器分配的连接结构的数量，这个解释是协议文档给的，具体什么意思，我目前还没搞明白。
+		cmd_get：累积获取数据的数量，这里是3，因为我测试过3次，第一次因为没有序列化对象，所以获取数据失败，是null，后边有2次是我用不同对象测试了2次。
+		cmd_set：累积保存数据的树立数量，这里是2.虽然我存储了3次，但是第一次因为没有序列化，所以没有保存到缓存，也就没有记录。
+		get_hits：表示获取数据成功的次数。
+		get_misses：表示获取数据失败的次数。
+		evictions：为了给新的数据项目释放空间，从缓存移除的缓存对象的数目。比如超过缓存大小时根据LRU算法移除的对象，以及过期的对象。
+		bytes_read：memcached服务器从网络读取的总的字节数。
+		bytes_written：memcached服务器发送到网络的总的字节数。
+		limit_maxbytes：memcached服务缓存允许使用的最大字节数。这里为67108864字节，也就是是64M.与我们启动memcached服务设置的大小一致。
+		threads：被请求的工作线程的总数量
+
+- 查看Memecached当前状态和实时状态
+	- printf "stats\r\n" | nc 127.0.0.1 11211
+	- watch "printf 'stats\r\n' | nc 127.0.0.1 11211"
+
+
+------------
