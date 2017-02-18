@@ -57,3 +57,10 @@
     - cluster : Redis 集群信息
 
     - keyspace : 数据库相关的统计信息
+
+- 查看redis当前状态和实时状态
+	- printf "info\r\n" |  /usr/local/redis/bin/redis-cli  -h localhost -p 6379
+	- watch "printf 'info\r\n' | /usr/local/redis/bin/redis-cli  -h localhost -p 6379"
+
+
+------------
