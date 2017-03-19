@@ -62,6 +62,9 @@
 	- printf "info\r\n" |  /usr/local/redis/bin/redis-cli  -h localhost -p 6379
 	- watch "printf 'info\r\n' | /usr/local/redis/bin/redis-cli  -h localhost -p 6379"
 
+- 过虑出一些比较重要的信息，已连接的和在阻塞的客户端、已用内存、拒绝连接、实时的tps和数据流量等
+	- printf "info\r\n" | /usr/local/redis/bin/redis-cli -h localhost -p 6379 | grep -e "connected_clients" -e "blocked_clients" -e "used_memory_human" -e "used_memory_peak_human" -e "rejected_connections" -e "evicted_keys" -e "instantaneous"
+
 
 ------------
 
