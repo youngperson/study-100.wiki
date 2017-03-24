@@ -49,8 +49,4 @@ if (memcache.get(key) == null) {
 
 **redis分布式锁**
 
-
-
-
-------------
-
+ Redis 里，所谓 SETNX，是「SET if Not eXists」的缩写，也就是只有不存在的时候才设置，可以利用它来实现锁的效果。
