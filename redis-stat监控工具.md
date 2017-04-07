@@ -45,6 +45,16 @@ https://www.ruby-lang.org/en/news/2017/03/28/ruby-2-2-7-released/
 #./redis-stat  phpmap.club:6668  --server --verbose  1
 ```
 
+```shell
+redis-stat
+redis-stat 1
+redis-stat 1 10
+redis-stat --verbose
+redis-stat localhost:6380 1 10
+redis-stat localhost localhost:6380 localhost:6381 5
+redis-stat localhost localhost:6380 1 10 --csv=/tmp/output.csv --verbose
+```
+
 	usage: redis-stat [HOST[:PORT] ...] [INTERVAL [COUNT]]
 
 		-a, --auth=PASSWORD             设置密码
