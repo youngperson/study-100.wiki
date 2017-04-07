@@ -1,6 +1,6 @@
-**简介**
+**redis-stat简介**
 
-- redis-stat是一个简单的使用监控工具用Ruby写的。它是基于Redis的info命令，因此，一般不会影响到Redis实例的性能。不像其他监控工具基于monitor命令。
+- Redis-stat。这个gem是一个用Ruby写成的，用于对Redis进行监控。此gem本身基于Redis的INFO命令封装而成。通常来说，不会像基于MONITOR命令的监控工具一样，对Redis本身有性能上的影响。我们只需要在一台机器上安装redis-stat，就可在这台机器上监控所有的redis实例当前时间的数据信息。
 
 **实验**
 
