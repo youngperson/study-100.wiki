@@ -42,8 +42,8 @@ https://www.ruby-lang.org/en/news/2017/03/28/ruby-2-2-7-released/
 ```shell
 #cd /home/redis-stat/bin
 #./redis-stat --help
-#运行, ./redis-stat 域名:端口  --server --verbose  1
-#./redis-stat  phpmap.club:6668  --server --verbose  1
+#运行, ./redis-stat  redis实例  --server --verbose  1
+#./redis-stat localhost:6380  localhost:6381
 ```
 
 ```shell
