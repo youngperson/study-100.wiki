@@ -16,8 +16,8 @@
 1). redis-stat安装系统要求：
 
 ```shell
-https://www.ruby-lang.org/zh_cn/downloads/
-#ruby -v,版本需大于1.9.2否则报错,源码方式安装ruby
+https://www.ruby-lang.org/en/news/2017/03/28/ruby-2-2-7-released/
+#ruby -v,版本需大于1.9.2否则报错,源码方式安装ruby2.2.7版本
 #which ruby
 #yum install rubygems
 #which gem
