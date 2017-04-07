@@ -38,5 +38,24 @@ https://www.ruby-lang.org/zh_cn/downloads/
 
 **使用**
 
+```shell
+#cd /home/redis-stat/bin
+#./redis-stat --help
+#运行, ./redis-stat 域名:端口  --server --verbose  1
+#./redis-stat  phpmap.club:6668  --server --verbose  1
+```
+
+	usage: redis-stat [HOST[:PORT] ...] [INTERVAL [COUNT]]
+
+		-a, --auth=PASSWORD                          设置密码
+		-v, --verbose                                         显示更多信息
+			--style=STYLE                                   输出编码类型: unicode|ascii
+			--no-color                                         取消ANSI颜色编码
+			--csv=OUTPUT_CSV_FILE_PATH        以CSV格式存储结果
+			--es=ELASTICSEARCH_URL               把结果发送到 ElasticSearch: [http://]HOST[:PORT][/INDEX]
+			--server[=PORT]                                运行redis-stat的web server (默认端口号: 63790)
+			--daemon                                          使得redis-stat成为进程。必须使用 --server 选项      
+			--version                                           显示版本号
+			--help                                               显示帮助信息
 
 
