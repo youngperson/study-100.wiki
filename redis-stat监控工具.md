@@ -44,6 +44,8 @@ https://www.ruby-lang.org/en/news/2017/03/28/ruby-2-2-7-released/
 #./redis-stat --help
 #运行, ./redis-stat  redis实例  --server --verbose  1
 #./redis-stat localhost:6380  
+#当设置--server选项之后，redis-stat会在后台启动一个嵌入式的web server(默认端口号：63790)，可以让你在浏览器中监控Redis。
+#这个需要设置服务器的访问规则的权限
 ```
 
 ```shell
