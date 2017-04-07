@@ -43,7 +43,7 @@ https://www.ruby-lang.org/en/news/2017/03/28/ruby-2-2-7-released/
 #cd /home/redis-stat/bin
 #./redis-stat --help
 #运行, ./redis-stat  redis实例  --server --verbose  1
-#./redis-stat localhost:6380  localhost:6381
+#./redis-stat localhost:6380  
 ```
 
 ```shell
