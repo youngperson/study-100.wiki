@@ -33,7 +33,8 @@ https://www.ruby-lang.org/en/news/2017/03/28/ruby-2-2-7-released/
 #cd /home/redis-stat/bin
 #./redis-stat --help
 #有个报错,no such file to load -- redis-stat (LoadError),需要安装
-#gem install redis-stat
+#sudo gem install --verbose bundler
+#遇到问题看https://github.com/rubygems/rubygems/issues/1668
 ```
 
 **使用**
