@@ -16,7 +16,7 @@ lnmp环境搭建，系统平台centos64位下面
 	cd pcre-8.35
 	./configure
 	make && make install
-	pcre-config --version
+	./pcre-config --version
 
 安装nginx
 
