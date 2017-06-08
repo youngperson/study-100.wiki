@@ -125,7 +125,7 @@ http {
         	deny all;
         	}
         	###end##
-        	access_log  /usr/local/webserver/logs/dsdstv-access.log main;
+        	access_log  /usr/local/webserver/logs/域名-access.log main;
 	}
 	include /usr/local/webserver/nginx/conf/vhosts/*.conf;
 }
@@ -166,7 +166,7 @@ server {
         deny all;
         }
         ###end##
-        access_log  /usr/local/webserver/logs/dsdstv-access.log main;
+        access_log  /usr/local/webserver/logs/域名-access.log main;
 }
 ```
 
