@@ -44,6 +44,12 @@
 			elk hard nofile 65536
 		退出用户重新登录，使配置生效。 ulimit -Hn 查看
 		
+		错误4：bootstrap checks failed
+		max number of threads [1024] for user [elk] is too low, increase to at least [2048]
+		解决4：切换到root用户，进入limits.d目录下修改配置文件。
+		vi /etc/security/limits.d/90-nproc.conf
+		#修改为
+		* soft nproc 2048
 
 
 **三、安装logstash**
