@@ -89,7 +89,12 @@
 
 		错误1：ERROR StatusLogger No log4j2 configuration file found. Using default configuration: logging only errors to the console.Sending Logstash's logs to /usr/local/src/elk/logstash-5.5.0/logs which is now configured via log4j2.properties
 		解决1：bin/logstash --path.settings=/usr/local/src/elk/logstash-5.5.0/config/logstash.yml -e 'input { stdin { } } output { stdout {} }'
-		查看更多的错误信息
+		vi /config/logstash.yml  下面新增
+		
+		path.data: /usr/local/src/elk/logstash-5.5.0/data
+		path.config: /usr/local/src/elk/logstash-5.5.0/config
+		path.log: /usr/local/src/elk/logstash-5.5.0/logs
+		path.settings: /usr/local/src/elk/logstash-5.5.0
 		
 		
 		
