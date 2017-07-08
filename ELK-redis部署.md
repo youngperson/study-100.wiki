@@ -36,6 +36,10 @@
 		错误3：bootstrap checks failed
 		max file descriptors [65535] for elasticsearch process is too low, increase to at least [65536]
 		解决3：修改/etc/security/limits.conf 文件，添加下面设置是elk用户(*表示全部用户)
+			* soft nofile 65536
+			* hard nofile 131072
+			* soft nproc 2048
+			* hard nproc 4096
 			elk soft nofile 65536
 			elk hard nofile 65536
 		退出用户重新登录，使配置生效。 ulimit -Hn 查看
@@ -44,5 +48,8 @@
 
 **三、安装logstash**
 
-
-
+- 从[官网](https://www.elastic.co/cn/products "官网")下载zip包
+- wget下载，unzip解压
+- 解压后不需要编译安装就可以使用，先看看配置文件是否需要修改
+- 配置文件：logstash/config/logstash.yml
+- 配置文件：logstash/config/jvm.options  （5.0以上版本默认需要JVM内存是256M，可以改该配置文件修改）
