@@ -13,7 +13,7 @@
 - wget下载，unzip解压
 - 解压后不需要编译安装就可以使用，先看看配置文件是否需要修改
 - 配置文件：Elasticsearch/config/elasticsearch.yml
-- 配置文件：Elasticsearch/config/jvm.options  （5.0以上版本默认需要JVM内存是2G，可以改次配置文件修改）
+- 配置文件：Elasticsearch/config/jvm.options  （5.0以上版本默认需要JVM内存是2G，可以改该配置文件修改）
 - 命令目录：Elasticsearch/bin/*
 - 修改配置：设置ip和端口
 - 不能以root身份运行： groupadd elk  && useradd elk -g elk -p elk
