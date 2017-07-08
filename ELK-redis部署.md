@@ -59,3 +59,33 @@
 - 解压后不需要编译安装就可以使用，先看看配置文件是否需要修改
 - 配置文件：logstash/config/logstash.yml
 - 配置文件：logstash/config/jvm.options  （5.0以上版本默认需要JVM内存是256M，可以改该配置文件修改）
+- 命令目录：logstash/bin/*
+
+
+		logstash输入的配置文件
+		logstash 的配置主要分为三大部分：input, filter, output。
+		输入ES的可以是日志文件，也可以是redis（这里用redis，日志统一打到redis去）
+		vi  /usr/local/src/elk/conf/logstash.conf
+				input {
+				  redis {   #表示从redis中取出数据
+					host => "192.168.44.10"
+					port => 6379
+					data_type => "list"                #一定要是list结构
+					key => "api_logstash_log_list"   #指定去list这个键中取出数据
+				  }
+				}
+
+				output {
+				  elasticsearch  {
+					host => ["192.168.44.10:9200"]   #多个机器可以这样写["172.16.4.102:9200","172.16.4.103:9200"]
+					index => "api_logstash_log_list-%{+YYYY-MM}"
+				  }
+				}
+
+- 测试一下：logstash/bin/logstash -t -f /usr/local/src/elk/conf/logstash.conf &
+
+
+		错误1：
+
+
+
