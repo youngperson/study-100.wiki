@@ -59,7 +59,9 @@
 - 解压后不需要编译安装就可以使用，先看看配置文件是否需要修改
 - 配置文件：logstash/config/logstash.yml
 - 配置文件：logstash/config/jvm.options  （5.0以上版本默认需要JVM内存是256M，可以改该配置文件修改）
+- 配置文件：logstash/config/log4j2.properties
 - 命令目录：logstash/bin/*
+- logstash/bin/system-install
 
 
 		logstash输入的配置文件
@@ -85,7 +87,13 @@
 - 测试一下：logstash/bin/logstash -t -f /usr/local/src/elk/conf/logstash.conf &
 
 
-		错误1：
+		错误1：ERROR StatusLogger No log4j2 configuration file found. Using default configuration: logging only errors to the console.Sending Logstash's logs to /usr/local/src/elk/logstash-5.5.0/logs which is now configured via log4j2.properties
+		解决1：bin/logstash --path.settings=/usr/local/src/elk/logstash-5.5.0/config/logstash.yml -e 'input { stdin { } } output { stdout {} }'
+		查看更多的错误信息
+		
+		
+		
+
 
 
 
