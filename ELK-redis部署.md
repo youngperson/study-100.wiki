@@ -1,0 +1,48 @@
+**一、安装前环境检测**
+
+- Elasticsearch需要依赖Java环境
+- 没有则安装 yum -y install java-1.8.0-openjdk*
+- 安装的java版本太低运行Elasticsearch会报错
+- Java -version
+
+**二、安装Elasticsearch**
+
+
+
+- 从[官网](https://www.elastic.co/cn/products "官网")下载zip包
+- wget下载，unzip解压
+- 解压后不需要编译安装就可以使用，先看看配置文件是否需要修改
+- 配置文件：Elasticsearch/config/elasticsearch.yml
+- 配置文件：Elasticsearch/config/jvm.options  （5.0以上版本默认需要JVM内存是2G，可以改次配置文件修改）
+- 命令目录：Elasticsearch/bin/*
+- 修改配置：设置ip和端口
+- 不能以root身份运行： groupadd elk  && useradd elk -g elk -p elk
+- 启动：chown -R elk:elk  Elasticsearch && su elk && Elasticsearch/bin/elasticsearch  -d
+- 测试：curl -X GET http://ip:9200     （有信息返回）
+
+		错误1：ERROR: bootstrap checks failed
+		system call filters failed to install; check the logs and fix your configuration or disable system call filters at your own risk
+		解决1：Centos6不支持SecComp，而ES5.2.0默认bootstrap.system_call_filter为true进行检测，所以导致检测失败，失败后直接导致ES不能启动。
+		在elasticsearch.yml中配置bootstrap.system_call_filter为false，注意要在Memory下面加上:
+		bootstrap.memory_lock: false
+		bootstrap.system_call_filter: false
+		
+		错误2：bootstrap checks failed
+		max virtual memory areas vm.max_map_count [65530] is too low, increase to at least [262144]
+		解决2：
+		修改/etc/sysctl.conf 文件，添加 "vm.max_map_count= 262144"
+		并执行：sysctl -p
+		
+		错误3：bootstrap checks failed
+		max file descriptors [65535] for elasticsearch process is too low, increase to at least [65536]
+		解决3：修改/etc/security/limits.conf 文件，添加下面设置是elk用户(*表示全部用户)
+			elk soft nofile 65536
+			elk hard nofile 65536
+		退出用户重新登录，使配置生效。 ulimit -Hn 查看
+		
+
+
+**三、安装logstash**
+
+
+
