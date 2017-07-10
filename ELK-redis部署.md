@@ -94,7 +94,11 @@
 		
 		问题2：不能以root身份运行，查看配置文件中startup.options看到是用logstash
 		解决2： groupadd logstash  && useradd logstash -g logstash -p logstash
-					chown -R logstash:logstash  logstash && su logstash
+		chown -R logstash:logstash  logstash && su logstash
+		./bin/logstash --path.settings='/usr/local/src/elk/logstash-5.5.0/' -f /usr/local/src/elk/conf/logstash.conf &
+
+
+
 
 
 
