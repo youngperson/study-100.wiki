@@ -88,10 +88,13 @@
 
 
 		错误1：ERROR StatusLogger No log4j2 configuration file found. Using default configuration: logging only errors to the console.Sending Logstash's logs to /usr/local/src/elk/logstash-5.5.0/logs which is now configured via log4j2.properties
-		解决1：bin/logstash --path.settings=/usr/local/src/elk/logstash-5.5.0/config/logstash.yml -e 'input { stdin { } } output { stdout {} }'
-		vi /config/startup.options    修改路径
+		解决1：vi /config/startup.options    修改路径
 		
 		LS_HOME=/usr/local/src/elk/logstash-5.5.0
+		
+		问题2：不能以root身份运行，查看配置文件中startup.options看到是用logstash
+		解决2： groupadd logstash  && useradd logstash -g logstash -p logstash
+					chown -R logstash:logstash  logstash && su logstash
 
 
 
