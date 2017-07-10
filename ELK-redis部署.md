@@ -95,11 +95,14 @@
 		vi  /config/logstash.yml     在末尾新增
 		
 			node.name: logstash
-			path.data: /usr/local/src/elk/logstash-5.5.0/data
-			path.config: /usr/local/src/elk/logstash-5.5.0/config
-			path.logs /usr/local/src/elk/logstash-5.5.0/logs
+			path.data: /usr/local/src/elk/logstash-5.5.0/data/
+			path.config: /usr/local/src/elk/logstash-5.5.0/config/
+			path.logs: /usr/local/src/elk/logstash-5.5.0/logs/
 			http.host: 192.168.44.10
 			http.port: 9600
+		
+		logstash和elasticsearch 无需授权配置
+		vi elasticsearch.yml
 		
 		问题2：不能以root身份运行，查看配置文件中startup.options看到是用logstash
 		解决2： groupadd logstash  && useradd logstash -g logstash -p logstash
