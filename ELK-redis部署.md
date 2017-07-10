@@ -92,15 +92,30 @@
 		
 		LS_HOME=/usr/local/src/elk/logstash-5.5.0
 		
+		vi  /config/logstash.yml     在末尾新增
+		
+		path.data: /usr/local/src/elk/logstash-5.5.0/data
+		path.config: /usr/local/src/elk/logstash-5.5.0/config
+		path.logs /usr/local/src/elk/logstash-5.5.0/logs
+		config.test_and_exit: true
+		
 		问题2：不能以root身份运行，查看配置文件中startup.options看到是用logstash
 		解决2： groupadd logstash  && useradd logstash -g logstash -p logstash
 		chown -R logstash:logstash  logstash && su logstash
 		./bin/logstash --path.settings='/usr/local/src/elk/logstash-5.5.0/' -f /usr/local/src/elk/conf/logstash.conf &
 
+**四、安装redis**
 
+- 因为logstash的数据来源是redis
+- 从[官网](http://www.redis.cn/download.html "官网")下载
+- 解压后需要编译安装
+- make && make install
+- 配置文件：redis.conf   可以拷贝到指定的地方去，指定下本机ip(bind 192.168.44.10)
+- 启动：redis-server redis.conf  &  指定配置文件方式启动
 
+		错误1：logstash一直报连接redis超时
 
-
+五、安装
 
 
 
