@@ -57,7 +57,7 @@
 - 从[官网](https://www.elastic.co/cn/products "官网")下载zip包
 - wget下载，unzip解压
 - 解压后不需要编译安装就可以使用，先看看配置文件是否需要修改
-- 配置文件：logstash/config/logstash.yml
+- 配置文件：logstash/config/logstash.yml   ([配置](http://www.jianshu.com/p/7713b7d71c38 "配置"))
 - 配置文件：logstash/config/jvm.options  （5.0以上版本默认需要JVM内存是256M，可以改该配置文件修改）
 - 配置文件：logstash/config/log4j2.properties
 - 命令目录：logstash/bin/*
@@ -94,10 +94,12 @@
 		
 		vi  /config/logstash.yml     在末尾新增
 		
-		path.data: /usr/local/src/elk/logstash-5.5.0/data
-		path.config: /usr/local/src/elk/logstash-5.5.0/config
-		path.logs /usr/local/src/elk/logstash-5.5.0/logs
-		config.test_and_exit: true
+			node.name: logstash
+			path.data: /usr/local/src/elk/logstash-5.5.0/data
+			path.config: /usr/local/src/elk/logstash-5.5.0/config
+			path.logs /usr/local/src/elk/logstash-5.5.0/logs
+			http.host: 192.168.44.10
+			http.port: 9600
 		
 		问题2：不能以root身份运行，查看配置文件中startup.options看到是用logstash
 		解决2： groupadd logstash  && useradd logstash -g logstash -p logstash
