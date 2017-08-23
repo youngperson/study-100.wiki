@@ -109,6 +109,6 @@
 	path.data: /data/es-data
 	path.logs: /var/log/elasticsearch/
 	bootstrap.mlockall: true
-	network.host: 0.0.0.0
+	network.host: 192.168.44.11
 	http.port: 9200
 	discovery.zen.ping.unicast.hosts: ["192.168.44.10","192.168.44.11"] #单播（配置一台即可，生产可以使用组播方式）
