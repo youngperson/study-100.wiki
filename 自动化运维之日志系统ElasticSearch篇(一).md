@@ -1,4 +1,4 @@
-准备环境工作
+[准备环境工作](https://github.com/youngperson/study-100/wiki/Mac%E4%B8%8B%E5%AE%89%E8%A3%85vagrant "准备环境工作")
 
 1、开发人员不能登陆线上服务器查看详细日志。 
 
