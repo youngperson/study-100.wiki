@@ -23,11 +23,11 @@
 
 	Elasticsearch、需要Java环境，所以直接使用yum安装。
 	1.安装java
-			# yum install java
-			# java -version
-			openjdk version "1.8.0_131"
-			OpenJDK Runtime Environment (build 1.8.0_131-b11)
-			OpenJDK 64-Bit Server VM (build 25.131-b11, mixed mode)
+	# yum install java
+	# java -version
+	openjdk version "1.8.0_131"
+	OpenJDK Runtime Environment (build 1.8.0_131-b11)
+	OpenJDK 64-Bit Server VM (build 25.131-b11, mixed mode)
 
 ------------
 
@@ -89,26 +89,26 @@
 5.3、Elasticsearch插件
 
 	1.安装Elasticsearch集群管理插件
-		# /usr/share/elasticsearch/bin/plugin install mobz/elasticsearch-head
+	# /usr/share/elasticsearch/bin/plugin install mobz/elasticsearch-head
 		
 	2.访问head集群插件:http://es-mon-1:9200/_plugin/head/
 
 ------------
 
 	1.安装Elasticsearch监控插件
-		# /usr/share/elasticsearch/bin/plugin install lmenezes/elasticsearch-kopf
+	# /usr/share/elasticsearch/bin/plugin install lmenezes/elasticsearch-kopf
 		
 	2.访问监控插件http://es-mon-1:9200/_plugin/kopf/
 
 6、elasticsearch集群
 
 	linux-node2配置一个相同的节点，通过组播进行通信，会通过cluster进行查找，如果无法通过组播查询，修改成单播即可（在另外一台机器上在安装下elasticsearch）
-		#vi /etc/elasticsearch/elasticsearch.yml
-		cluster.name: elk-cluter
-		node.name: linux-node2
-		path.data: /data/es-data
-		path.logs: /var/log/elasticsearch/
-		bootstrap.mlockall: true
-		network.host: 0.0.0.0
-		http.port: 9200
-		discovery.zen.ping.unicast.hosts: ["192.168.44.10","192.168.44.11"] #单播（配置一台即可，生产可以使用组播方式）
+	#vi /etc/elasticsearch/elasticsearch.yml
+	cluster.name: elk-cluter
+	node.name: linux-node2
+	path.data: /data/es-data
+	path.logs: /var/log/elasticsearch/
+	bootstrap.mlockall: true
+	network.host: 0.0.0.0
+	http.port: 9200
+	discovery.zen.ping.unicast.hosts: ["192.168.44.10","192.168.44.11"] #单播（配置一台即可，生产可以使用组播方式）
