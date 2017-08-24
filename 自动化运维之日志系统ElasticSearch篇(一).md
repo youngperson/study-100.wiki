@@ -77,7 +77,7 @@
 	path.data: /data/es-data #数据存放路径
 	path.logs: /var/log/elasticsearch/  #日志存放日志
 	bootstrap.mlockall: true    #不使用swap分区,锁住内存
-	network.host: 192.168.90.201   #允许访问的IP
+	network.host: 192.168.44.10   #允许访问的IP
 	http.port: 9200  #elasticsearch访问端口
 
 5.2、运行Elasticsearch
