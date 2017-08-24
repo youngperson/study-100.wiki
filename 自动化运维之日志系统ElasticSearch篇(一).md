@@ -28,7 +28,7 @@
 |  主机名 | IP  | 服务  |
 | ------------ | ------------ | ------------ |
 | node1  | 192.168.44.10   | Elasticsearch、Kibana  |
-| node2 |  192.168.44.11  |  Elasticsearch、Kibana |
+| node2 |  192.168.44.11  |  Elasticsearch|
 | node3  | 192.168.44.12  |  Logstash、服务及程序日志  |
 | node4  | 192.168.44.13  |  Logstash、Redis(消息队列)  |
 
