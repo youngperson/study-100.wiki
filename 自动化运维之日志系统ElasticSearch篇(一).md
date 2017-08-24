@@ -18,6 +18,21 @@
 	被收集主机需要部署Logstash。(Nginx、java、tcp、syslog等日志)
 	Elasticsearch、Kibana用来分析和展示数据，这2个可以集群
 
+3-1、实验部署说明
+
+1. node1和node2为elasticsearch集群(不部署Logstash) 
+2. node3收集对象,Nginx、java、tcp、syslog等日志 
+3. node4将logstash日志写入Redis,减少程序对elasticsearch依赖性，同时实现程序解耦以及架构扩展。 
+4. 被收集主机需要部署Logstash。
+
+|  主机名 | IP  | 服务  |
+| ------------ | ------------ | ------------ |
+| node1  | 192.168.44.10   | Elasticsearch、Kibana  |
+| node2 |  192.168.44.11  |  Elasticsearch、Kibana |
+| node3  | 192.168.44.12  |  Logstash、服务及程序日志  |
+| node4  | 192.168.44.13  |  Logstash、Redis(消息队列)  |
+
+
 4、部署Elasticsearch
 
 
