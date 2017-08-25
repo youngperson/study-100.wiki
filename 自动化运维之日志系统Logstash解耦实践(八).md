@@ -129,7 +129,7 @@
 		if [type] == "system_rsyslog" {
 			 elasticsearch {
 				hosts => ["192.168.44.10:9200","192.168.44.11:9200", "192.168.44.12:9200"]
-				index => "system_rsyslog_%{+YYYY.MM}"
+				index => "system_rsyslog_%{+YYYY.MM.DD}"
 				}
 			}
 
