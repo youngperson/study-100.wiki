@@ -136,21 +136,21 @@
 		if [type] == "elasticsearch" {
 			 elasticsearch {
 				hosts => ["192.168.44.10:9200","192.168.44.11:9200", "192.168.44.12:9200"]
-				index => "access_es_%{+YYYY.MM}"
+				index => "access_es_%{+YYYY.MM.DD}"
 				}
 			}
 
 		if [type] == "access_nginx" {
 			 elasticsearch {
 				hosts => ["192.168.44.10:9200","192.168.44.11:9200", "192.168.44.12:9200"]
-				index => "access_nginx_%{+YYYY.MM}"
+				index => "access_nginx_%{+YYYY.MM.DD}"
 				}
 			}
 
 		if [type] == "tcp" {
 			 elasticsearch {
 				hosts => ["192.168.44.10:9200","192.168.44.11:9200", "192.168.44.12:9200"]
-				index => "tcp_log_%{+YYYY.MM}"
+				index => "tcp_log_%{+YYYY.MM.DD}"
 				}
 			}
 	}
