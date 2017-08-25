@@ -42,7 +42,7 @@ logstash收集日志基本流程: input-->codec-->filter-->codec-->output
 
 2、配置Logstash
 
-	将/etc/init.d/logstash里USER和GROUP修改为root
+	配置文件/etc/init.d/logstash
 
 3、测试
 
