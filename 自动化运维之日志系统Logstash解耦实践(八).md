@@ -129,28 +129,28 @@
 		if [type] == "system_rsyslog" {
 			 elasticsearch {
 				hosts => ["192.168.44.10:9200","192.168.44.11:9200", "192.168.44.12:9200"]
-				index => "system_rsyslog_%{+YYYY.MM.DD}"
+				index => "system_rsyslog_%{+YYYY.MM.dd}"
 				}
 			}
 
 		if [type] == "elasticsearch" {
 			 elasticsearch {
 				hosts => ["192.168.44.10:9200","192.168.44.11:9200", "192.168.44.12:9200"]
-				index => "access_es_%{+YYYY.MM.DD}"
+				index => "access_es_%{+YYYY.MM.dd}"
 				}
 			}
 
 		if [type] == "access_nginx" {
 			 elasticsearch {
 				hosts => ["192.168.44.10:9200","192.168.44.11:9200", "192.168.44.12:9200"]
-				index => "access_nginx_%{+YYYY.MM.DD}"
+				index => "access_nginx_%{+YYYY.MM.dd}"
 				}
 			}
 
 		if [type] == "tcp" {
 			 elasticsearch {
 				hosts => ["192.168.44.10:9200","192.168.44.11:9200", "192.168.44.12:9200"]
-				index => "tcp_log_%{+YYYY.MM.DD}"
+				index => "tcp_log_%{+YYYY.MM.dd}"
 				}
 			}
 	}
@@ -165,4 +165,5 @@
 
 	3.测试
 	制造点数据,查看node1上的监控工具和kibana，并创建索引
-	
+	创建的kibana索引和配置文件中的index保持一致才行
+	logstash中的index => "tcp_log_%{+YYYY.MM.dd}" 对应着kinaba的[tcp_log_]YYYY.MM.DD
