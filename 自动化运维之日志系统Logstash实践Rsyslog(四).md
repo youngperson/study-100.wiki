@@ -33,7 +33,7 @@
 		codec => "rubydebug"
 	}
 
-	# /opt/logstash/bin/logstash -f /etc/logstash/conf.d/syslog.conf
+	# /opt/logstash/bin/logstash -f /etc/logstash/conf.d/syslog.conf &
 
 3、测试
 
