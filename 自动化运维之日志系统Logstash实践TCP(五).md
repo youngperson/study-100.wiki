@@ -1,6 +1,6 @@
 1、Logstach收集tcp日志
 
-	1. 编写收集rsyslog日志的配置，写入node4的Redis中
+	1. 编写收集tcp日志的配置，写入node4的Redis中
 	# 把logstash的收集配置文件都统一放该目录下
 	# cd /etc/logstash/conf.d/
 	# vi tcp .conf
