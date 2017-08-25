@@ -24,7 +24,7 @@
 
 2、运行
 
-	# /opt/logstash/bin/logstash -f /etc/logstash/conf.d/tcp.conf
+	# /opt/logstash/bin/logstash -f /etc/logstash/conf.d/tcp.conf &
 
 3、测试
 
