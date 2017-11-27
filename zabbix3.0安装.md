@@ -143,3 +143,11 @@
 	# update users set passwd=md5('zabbix') where userid='1';
 
 
+
+------------
+
+**zabbix中文界面**
+
+	把zh_CN所在行的false改为true
+	# vi +55 /var/www/zabbix/include/locales.inc.php
+	在网页版的个人中心选择语言为中文
