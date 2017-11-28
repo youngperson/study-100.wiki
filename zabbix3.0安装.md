@@ -151,3 +151,15 @@
 	把zh_CN所在行的false改为true
 	# vi +55 /var/www/zabbix/include/locales.inc.php
 	在网页版的个人中心选择语言为中文
+
+
+------------
+
+**zabbix启动失败**
+
+	查看zabbix的配置文件，看了下错误日志说是连接不上MySQL
+	# vi /etc/zabbix/zabbix_server.conf
+	LogFile=/var/log/zabbix/zabbix_server.log
+
+	修改zabbix_server.conf中的DBUser=root
+	或者给MySQL添加个用户zabbix
