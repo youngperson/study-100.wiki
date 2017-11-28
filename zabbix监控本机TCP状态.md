@@ -2,6 +2,7 @@
 
 	# vi /etc/zabbix/zabbix_agentd.conf
 	Include=/etc/zabbix/zabbix_agentd.d/*.conf
+	UnsafeUserParameters=1			#启用自定义key
 
 	# mkdir /etc/zabbix/scripts #存放监控的Shell脚本
 
