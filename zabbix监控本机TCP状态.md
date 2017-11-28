@@ -42,7 +42,7 @@
 **3、添加到zabbix中去执行**
 
 	# cat /etc/zabbix/zabbix_agentd.d/tcp.conf
-	UserParameter=tcp_status[*],/bin/bash /etc/zabbix/scripts/tcp_status.sh "$1"
+	UserParameter=TCP_Status[*],/bin/bash /etc/zabbix/scripts/tcp_status.sh "$1"
 
 **3-1、重启zabbix-agent**
 
