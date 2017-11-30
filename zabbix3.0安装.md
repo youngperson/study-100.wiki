@@ -158,6 +158,7 @@
 **zabbix启动失败**
 
 	查看zabbix的配置文件，看了下错误日志说是连接不上MySQL
+	# tail -f /var/log/zabbix/zabbix_server.log /var/log/zabbix/zabbix_agentd.log
 	# vi /etc/zabbix/zabbix_server.conf
 	LogFile=/var/log/zabbix/zabbix_server.log
 
