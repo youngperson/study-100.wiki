@@ -1,3 +1,12 @@
+**gitlab后台的设置**
+
+	把钩子代码部署到服务器中去,提供能被访问到的URL。
+	在需要检测的项目中设置这个URL,由于钩子代码中会有检测文件的地方(所以在目标代码服务器也拉取一份钩子的代码 && 钩子代码部署在和目标代码在一个服务器中)
+	在gitlab后台找到待检测的项目->进行提交事件触发的URL设置
+	选择好Git触发钩子地址被执行的事件(勾选全部事件)
+	钩子的URL http://121.40.175.176:8699/hook/collect.php
+
+
 **1、环境要求**
 
 	一般我们在一台测试服务器上对代码进行检测
@@ -8,7 +17,7 @@
 	用来帮助我们检测Git提交的代码有无问题
 	curl -OL https://squizlabs.github.io/PHP_CodeSniffer/phpcs.phar
 	mv phpcs.phar /usr/local/bin/phpcs
-	Chmod a+x  /usr/local/bin/phpcs
+	chmod a+x  /usr/local/bin/phpcs
 
 **2、疑难杂症**
 
@@ -22,7 +31,7 @@
 **2-2、拿到json数据后怎么分析出问题**
 
 	利用php -l进行语法检测 + 开源工具phpcs对代码质量进行检测
-	[参考代码](http://休息休息 "参考代码")
+	[参考代码](https://github.com/youngperson/study-100/tree/master/experiment/gitHook "参考代码")
 
 
 **2-3、分析出错误的结果怎么处理**
@@ -34,8 +43,5 @@
 	我们代码是PHP，会用PHP对数据进行分析
 	每次在检测数据之前把之前的进程先kill掉
 
-**3、gitlab后台的设置**
 
-	填写上代码的URL地址，这个代码的地址和Git代码仓库在一个服务器上面
-	选择好Git触发钩子地址被执行的事件
 
