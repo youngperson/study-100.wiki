@@ -2,6 +2,12 @@
 
 	php-fpm平滑重启失败,报错信息：recv() failed (104: Connection reset by peer) while reading response header from upstream
 
+**问题复现**
+
+	找一台测试机器
+	利用压测工具ab对服务器进行压测，模拟线上的访问请求。在压测期间内  去平滑重启php-fpm  能复现
+	代码中写sleep，然后去平滑重启 能复现
+
 
 **请求的流程**
 
