@@ -1,4 +1,3 @@
-
 **安装Java**
 
 	 Kafka 使用Zookeeper 来保存相关配置信息，Kafka及Zookeeper 依赖Java 运行环境
@@ -17,6 +16,27 @@
 	# tar zxvf kafka_2.12-1.0.0.tgz
 	# mv kafka_2.12-1.0.0 kafka
 	# cd kafka
+
+**配置文件**
+
+	Zookeeper 的配置在 config/zookeeper.properties 文件中，Kafka 的配置在 config/server.properties 文件中
+	# 在 zookeeper.properties 中
+	dataDir=/data/kafka-data/zookeeper
+	# 在 server.properties 中
+	log.dirs=/data/kafka-data/kafka-logs
+
+	其他配置这里推荐进行一些修改，具体如下
+	# advertised.listerners 改为对外服务的地址
+	# 比如对外的 ip 地址是 xx.xx.xx.xx，端口是 8080，那么
+	advertised.listeners=PLAINTEXT://xx.xx.xx.xx:8080
+	# 允许删除 topic
+	delete.topic.enable=true
+	# 不允许自动创建 topic，方便管理
+	auto.create.topics.enable=false
+	# 设定每个 topic 的分区数量，这里设为 100
+	num.partitions=100
+	# 设定日志保留的时间，这里改为 72 小时
+	log.retention.hours=72
 
 **功能验证**
 
