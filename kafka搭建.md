@@ -42,11 +42,11 @@
 
 	1、启动Zookeeper
 	使用安装包中的脚本启动单节点Zookeeper 实例
-	# bin/zookeeper-server-start.sh config/zookeeper.properties &
+	# nohup bin/zookeeper-server-start.sh config/zookeeper.properties &
 	
 	2、启动kafka服务
 	使用kafka-server-start.sh 启动kafka 服务
-	# bin/kafka-server-start.sh config/server.properties &
+	# nohup bin/kafka-server-start.sh config/server.properties &
 	
 	3、创建topic
 	如果创建失败,请kill上面2个服务，在重启下试试
