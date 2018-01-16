@@ -6,26 +6,31 @@
 	
 	进入需要收集日志的服务器，cd /etc/logstash/conf.d/
 	vi log_to_kafka.conf
-	
-		input {
-			file {
-					type => "error_log"
-					# 确定需要检测的文件
-					path => [ "/var/log/*.log", "/var/log/messages", "/var/log/syslog", "/var/log/apt", "/var/log/fsck", "/var/log/faillog"]
-				}
-		}
-
-		output {
-			if [type] == "error_log" {
-				# 输出到 Kafka，topic 名称为 logs，地址为默认的端口号
-				kafka {
-					topic_id => "logs"
-					bootstrap_servers => "IP:9092"
-				}
+	input {
+	#test
+		file {
+			type => "test_log"
+			path => "/data/wwwlogs/test.log"
 			}
-		}
 	}
 
+	output {
+		if [type] == "test_log" {
+			# 输出到 Kafka，topic 名称为 logs，地址为默认的端口号
+			kafka {
+				bootstrap_servers => "10.111.11.120:9092"
+				topic_id => "test"
+			}
+
+			# 写入到redis一份
+			redis {
+							host => "10.111.11.120"
+							port=> 6379
+							data_type => "list"
+							key => "test_log"
+					}
+		}
+	}
 
 **kafka->es**
 
@@ -33,17 +38,17 @@
 	
 		input {
 		  kafka {
-			type => "error_log"
-			bootstrap_servers => "IP:9092"
-			topics => ["logs"]
+			type => "test_log"
+			bootstrap_servers => "10.111.11.120:9092"
+			topics => ["test"]
 		  }
 		}
 		
 		output {
-			if [type] == "error_log" {
+			if [type] == "test_log" {
 				 elasticsearch {
 					hosts => ["10.111.11.120:9200"]
-					index => "error_log_%{+YYYY.MM.dd}"
+					index => "test_error_log_%{+YYYY.MM.dd}"
 				}
 			}
 		}
