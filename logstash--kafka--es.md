@@ -52,9 +52,9 @@
 
 	input {
 		kafka {
+			zk_connect => "10.111.11.120:2181"
 			type => "test_log"
-			bootstrap_servers => "10.111.11.120:9092"
-			topics => ["test"]
+			topic_id => test
 		}
 	}
 
