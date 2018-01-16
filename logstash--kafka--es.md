@@ -49,23 +49,23 @@
 **kafka->es**
 
 	vi input_kafka_output_es.conf
-	
-		input {
-		  kafka {
-				type => "test_log"
-				bootstrap_servers => "10.111.11.120:9092"
-				topics => ["test"]
-		  }
-		}
-		
-		output {
-			if [type] == "test_log" {
-				 elasticsearch {
-					hosts => ["10.111.11.120:9200"]
-					index => "test_error_log_%{+YYYY.MM.dd}"
-				}
+
+	input {
+			kafka {
+					type => "test_log"
+					bootstrap_servers => "10.111.11.120:9092"
+					topics => ["test"]
 			}
-		}
+	}
+
+	output {
+			if [type] == "test_log" {
+					 elasticsearch {
+							hosts => ["10.111.11.120:9200"]
+							index => "test_error_log_%{+YYYY.MM.dd}"
+					}
+			}
+	}
 
 **测试**
 
