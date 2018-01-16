@@ -1,5 +1,5 @@
 
-		让我们回想一下之前的架构，数据量较少的时候我们是直接logstash把日志数据给到es、或者是logstash把日志数据给Redis，Redis在给到es，最终再由kinbana展示出来。前者es一旦挂掉，可能就会丢失数据了。后者redis的性能没有kafka的好。
+	让我们回想一下之前的架构，数据量较少的时候我们是直接logstash把日志数据给到es、或者是logstash把日志数据给Redis，Redis在给到es，最终再由kinbana展示出来。前者es一旦挂掉，可能就会丢失数据了。后者redis的性能没有kafka的好。
 	于是，我们考虑利用 Kafka 作为缓冲区，第一步就是让 Logstash 把日志发送到 Kafka，这里 Logstash 相当于 producer。
 	在日志服务器上把kafka启动好，创建好topic。
 
@@ -21,11 +21,11 @@
 	进入需要收集日志的服务器，cd /etc/logstash/conf.d/
 	vi log_to_kafka.conf
 	input {
-	#test
+		#test
 		file {
 			type => "test_log"
 			path => "/data/wwwlogs/test.log"
-			}
+		}
 	}
 
 	output {
