@@ -95,6 +95,15 @@
 	network.host: 192.168.44.10   #允许访问的IP
 	http.port: 9200  #elasticsearch访问端口
 
+5.1.1、配置logging.yml
+
+	这里有个大坑：默认的日志级别是debug，会导致日志目录和索引数据一样大，占用磁盘
+	把级别改为error
+	# vi /etc/elasticsearch/logging.yml
+	
+	es.logger.level: ERROR
+	action: ERROR
+
 5.2、运行Elasticsearch
 
 	# systemctl start elasticsearch
