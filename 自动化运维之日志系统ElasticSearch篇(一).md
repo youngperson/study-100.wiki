@@ -131,6 +131,14 @@
 		
 	2.访问监控插件http://es-mon-1:9200/_plugin/kopf/
 
+
+------------
+
+
+	1.新版本安装xpack
+	https://www.elastic.co/guide/en/elasticsearch/reference/current/installing-xpack-es.html
+
+
 6、elasticsearch集群
 
 	linux-node2配置一个相同的节点，通过组播进行通信，会通过cluster进行查找，如果无法通过组播查询，修改成单播即可（在另外一台机器上在安装下elasticsearch）
