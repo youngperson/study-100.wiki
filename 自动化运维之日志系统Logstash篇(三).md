@@ -25,6 +25,15 @@ logstash收集日志基本流程: input-->codec-->filter-->codec-->output
 
 ------------
 
+2.1推荐安装新版本
+	https://www.elastic.co/guide/en/logstash/current/installing-logstash.html#package-repositories
+
+
+
+------------
+
+
+
 	3.添加logstash的yum仓库
 	# vi /etc/yum.repos.d/logstash.repo
 	[logstash-2.3]
