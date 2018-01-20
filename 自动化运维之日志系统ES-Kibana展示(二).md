@@ -21,6 +21,14 @@
 
 ------------
 
+	2.1推荐安装新版本的
+	https://www.elastic.co/guide/en/kibana/current/rpm.html
+
+
+------------
+
+
+
 	3.添加kibana的yum仓库
 	# vim /etc/yum.repos.d/kibana.repo
 	[kibana-4.5]
