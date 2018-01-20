@@ -54,6 +54,13 @@
 
 ------------
 
+	2.1推荐去安装新版本的
+	https://www.elastic.co/guide/en/elasticsearch/reference/current/rpm.html
+
+
+------------
+
+
 
 
 	3.添加elasticsearch的yum仓库
