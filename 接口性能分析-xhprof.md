@@ -3,6 +3,9 @@
 	GitHub https://github.com/longxinH/xhprof
 	参考  http://www.bo56.com/%E9%9D%9E%E4%BE%B5%E5%85%A5%E5%BC%8F%E7%9B%91%E6%8E%A7php%E5%BA%94%E7%94%A8%E6%80%A7%E8%83%BD/
 	
+	https://www.jianshu.com/p/8ea17a593f20
+	
+	
 	# cd /usr/local/src
 	# git clone https://github.com/longxinH/xhprof.git
 	# cd xhprof/extension/
