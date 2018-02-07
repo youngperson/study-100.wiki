@@ -29,3 +29,7 @@
 	strace -p PID
 	lsof -p PID
 
+**特定进程内运行的线程**
+
+	# top输出某个特定进程<pid>并检查该进程内运行的线程状况
+	top -H -p <PID>
