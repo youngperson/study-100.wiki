@@ -33,3 +33,10 @@
 
 	# top输出某个特定进程<pid>并检查该进程内运行的线程状况
 	top -H -p <PID>
+
+**工具**
+
+	# yum install htop
+	htop
+	# yum install glances
+	glances
