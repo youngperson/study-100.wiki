@@ -34,6 +34,11 @@
 	# top输出某个特定进程<pid>并检查该进程内运行的线程状况
 	top -H -p <PID>
 
+**port是否被占用**
+
+	netstat -antp | grep 80
+	lsof -i:80
+
 **工具**
 
 	# yum install htop
