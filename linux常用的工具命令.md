@@ -14,6 +14,7 @@
 
 	iostat -xtc 5 3
 	df -h
+	df -i (防止iNode用完了导致磁盘不能写)
 	占用空间最多的文件或者目录
 
 **network**
