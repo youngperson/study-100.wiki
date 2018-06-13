@@ -29,6 +29,12 @@ https://www.charlesproxy.com/download/   这里下载的是4.0版本
 
 **安装手机端证书**
 
-手机上设置好代理，查看Charles->help->SSL Proxying->Install Charles Root Certificate on a Mobile Device or Remote Browser 得到需要访问的url链接。通过该链接进行证书的下载（如果需要抓取浏览器中的数据包，需要进行设置）
+手机上设置好代理，ip + port
+手机需安装证书：safari打开http://charlesproxy.com/getssl 可直接安装证书
 
 详情参考：http://blog.devtang.com/2015/11/14/charles-introduction/
+
+**数据传输的安全性**
+
+使用企业级的HTTPS不能被抓包到数据
+客户端和后端定好加解密协议
