@@ -15,7 +15,8 @@ mac下安装virtualBox + vagrant
 	# vagrant init centos1
 
 4、配置文件Vagrantfile(设置ip和内存)
-         config.vm.box = "centos1"(ps:默认为base,多个配置文件这里不能重名)
+
+	 config.vm.box = "centos1"(ps:默认为base,多个配置文件这里不能重名)
  
 	 config.vm.network "private_network", ip: "192.168.44.10"
 
