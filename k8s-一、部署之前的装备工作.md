@@ -78,3 +78,16 @@ pip install --no-cache-dir ansible -i http://mirrors.aliyun.com/pypi/simple/ --t
 - [00-k8s集群规划]( https://github.com/gjmzj/kubeasz/blob/master/docs/00-%E9%9B%86%E7%BE%A4%E8%A7%84%E5%88%92%E5%92%8C%E5%9F%BA%E7%A1%80%E5%8F%82%E6%95%B0%E8%AE%BE%E5%AE%9A.md "00-k8s集群规划")
 - [ssh-copy-id批量操作](https://segmentfault.com/a/1190000009832597 "ssh-copy-id批量操作")
 
+# 疑问
+
+	为什么需要保持各个节点的时区和时间同步？  NTP或者chrony
+
+	生成环境使用建议一个节点只是一个角色
+
+	etcd、master、lb、node节点是否都需要在同一个网段下面？	
+
+	随着业务发展，如果要在扩容一台ETCD、master、node是否好扩容呢？
+
+	网络这块想要从flanel切换到别的，怎么换？
+
+	k8s升降的话，是重新部署一套新的再去迁移还是可以直接在线升降呢？
