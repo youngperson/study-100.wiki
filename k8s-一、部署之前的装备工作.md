@@ -57,5 +57,24 @@ pip install --no-cache-dir ansible -i http://mirrors.aliyun.com/pypi/simple/ --t
 #### 3-1.在部署(deploy)节点配置免密码登陆其它节点
 
 - ssh-keygen -t rsa -b 2048 回车 回车 回车
-- ssh-copy-id $IPs #$IPs为所有节点地址包括自身，按照提示输入yes 和root密码
+- 批量复制公钥可以写个脚本去
+- ssh-copy-id -i ~/.ssh/id_rsa.pub root@192.168.66.10
+
+### 4.在在部署(deploy)节点编排k8s安装
+
+#### 4.1下载源码
+- mkdir -p /etc/ansible
+- 从发布页面 https://github.com/gjmzj/kubeasz/releases 下载源码解压到同样目录
+- mv kubeasz/* /etc/ansible
+
+#### 4.2 下载二进制文件
+
+- 下载二进制文件 请从分享的[百度云链接](https://pan.baidu.com/s/1c4RFaA#list/path=%2F "百度云链接")，下载解压到/etc/ansible/bin目录，如果你有合适网络环境也可以按照/down/download.sh自行从官网下载各种tar包
+- tar zxvf k8s.1-9-8.tar.gz       # 以安装k8s v1.9.8为例
+- mv bin/* /etc/ansible/bin
+
+# 参考链接
+
+- [00-k8s集群规划]( https://github.com/gjmzj/kubeasz/blob/master/docs/00-%E9%9B%86%E7%BE%A4%E8%A7%84%E5%88%92%E5%92%8C%E5%9F%BA%E7%A1%80%E5%8F%82%E6%95%B0%E8%AE%BE%E5%AE%9A.md "00-k8s集群规划")
+- [ssh-copy-id批量操作](https://segmentfault.com/a/1190000009832597 "ssh-copy-id批量操作")
 
