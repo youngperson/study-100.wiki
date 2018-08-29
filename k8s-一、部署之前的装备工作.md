@@ -79,12 +79,38 @@ pip install --no-cache-dir ansible -i http://mirrors.aliyun.com/pypi/simple/ --t
 - 服务器使用内部yum源/apt源，但是无法访问公网情况下，请下载离线docker镜像完成集群安装；从百度云盘把basic_images_kubeasz_x.y.tar.gz 下载解压到/etc/ansible/down 目录
 - tar zxvf basic_images_kubeasz_0.2.tar.gz -C /etc/ansible/down
 
+#### 4.3 配置集群参数
 
+
+  - 4.3.1 必要配置：cd /etc/ansible && cp example/hosts.m-masters.example hosts, 然后实际情况修改此hosts文件
+  
+- 4.3.2 可选配置，初次使用可以不做修改，详见配置指南
+
+- 4.3.3 验证ansible 安装：ansible all -m ping 正常能看到节点返回 SUCCESS
+
+- 4.4 开始安装 如果你对集群安装流程不熟悉，请阅读项目首页 安装步骤 讲解后分步安装，并对 每步都进行验证
+
+```shell
+# 分步安装
+ansible-playbook 01.prepare.yml
+ansible-playbook 02.etcd.yml
+ansible-playbook 03.docker.yml
+ansible-playbook 04.kube-master.yml
+ansible-playbook 05.kube-node.yml
+ansible-playbook 06.network.yml
+ansible-playbook 07.cluster-addon.yml
+# 一步安装
+#ansible-playbook 90.setup.yml
+```
+
+- [可选]对集群所有节点进行操作系统层面的安全加固 ansible-playbook roles/os-harden/os-harden.yml，详情请参考[os-harden项目](https://github.com/dev-sec/ansible-os-hardening "os-harden项目")
 
 # 参考链接
 
 - [00-k8s集群规划]( https://github.com/gjmzj/kubeasz/blob/master/docs/00-%E9%9B%86%E7%BE%A4%E8%A7%84%E5%88%92%E5%92%8C%E5%9F%BA%E7%A1%80%E5%8F%82%E6%95%B0%E8%AE%BE%E5%AE%9A.md "00-k8s集群规划")
 - [ssh-copy-id批量操作](https://segmentfault.com/a/1190000009832597 "ssh-copy-id批量操作")
+- [配置指南](https://github.com/gjmzj/kubeasz/blob/master/docs/config_guide.md "配置指南")
+- [安装步骤](https://github.com/gjmzj/kubeasz#toc2 "安装步骤")
 
 # 疑问
 
