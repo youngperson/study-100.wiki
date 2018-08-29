@@ -43,7 +43,6 @@ yum install python -y
 
 ### 3.在部署节(deploy)点上安装好ansible等相关的工具
 
-- 我这边测试的时候是用Mac做部署节点
 
 ```shell
 # CentOS 7
