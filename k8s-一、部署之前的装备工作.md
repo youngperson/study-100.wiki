@@ -64,14 +64,22 @@ pip install --no-cache-dir ansible -i http://mirrors.aliyun.com/pypi/simple/ --t
 
 #### 4.1下载源码
 - mkdir -p /etc/ansible
+-  sudo chmod -R 777 /etc/ansible（防止在Mac下没有权限）
 - 从发布页面 https://github.com/gjmzj/kubeasz/releases 下载源码解压到同样目录
 - mv kubeasz/* /etc/ansible
 
-#### 4.2 下载二进制文件
+#### 4.2a 下载二进制文件
 
 - 下载二进制文件 请从分享的[百度云链接](https://pan.baidu.com/s/1c4RFaA#list/path=%2F "百度云链接")，下载解压到/etc/ansible/bin目录，如果你有合适网络环境也可以按照/down/download.sh自行从官网下载各种tar包
 - tar zxvf k8s.1-9-8.tar.gz       # 以安装k8s v1.9.8为例
 - mv bin/* /etc/ansible/bin
+
+#### 4.2b [可选]下载离线docker镜像
+
+- 服务器使用内部yum源/apt源，但是无法访问公网情况下，请下载离线docker镜像完成集群安装；从百度云盘把basic_images_kubeasz_x.y.tar.gz 下载解压到/etc/ansible/down 目录
+- tar zxvf basic_images_kubeasz_0.2.tar.gz -C /etc/ansible/down
+
+
 
 # 参考链接
 
