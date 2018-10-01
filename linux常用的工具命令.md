@@ -1,23 +1,23 @@
-**cpu**
+# cpu
 
 	mpstat -P ALL
 	ps -eo pcpu,pid,user,args | sort -k 1 -r | head -10
 	sar -u 2 5
 
-**memory**
+# memory
 
 	vmstat -a
 	free
 	pmap -d PID
 
-**disk**
+# disk
 
 	iostat -xtc 5 3
 	df -h
 	df -i (防止iNode用完了导致磁盘不能写)
 	占用空间最多的文件或者目录
 
-**network**
+# network
 
 	sar -n DEV 1 4
 	netstat -tapn    	# 查看当前基于 TCP 的网络链接 
@@ -30,17 +30,17 @@
 	strace -p PID
 	lsof -p PID
 
-**特定进程内运行的线程**
+# 特定进程内运行的线程
 
 	# top输出某个特定进程<pid>并检查该进程内运行的线程状况
 	top -H -p <PID>
 
-**port是否被占用**
+# port是否被占用
 
 	netstat -antp | grep 80
 	lsof -i:80
 
-**工具**
+# 工具
 
 	# yum install htop
 	htop
@@ -48,7 +48,11 @@
 	glances
 
 
-**其它**
+# 查看链路
+
+	curl -v URL
+
+# 其它
 
 - ping : 网络诊断工具，属于一个通信协议，是TCP/IP协议的一部分。比如检测某个ip是否能通，测试网络的稳定性
 
@@ -62,3 +66,4 @@
 
 - https://github.com/youngperson/blog/issues/31
 - https://github.com/youngperson/blog/issues/30
+- [CURL的使用](http://www.ruanyifeng.com/blog/2011/09/curl.html "CURL的使用")
