@@ -24,6 +24,9 @@
 	# 查看docker的信息
 	sudo docker info
 	
+	# 容器日志
+	docker logs  容器id
+	
 	# 获取docker容器的IP
 	sudo docker inspect php7-elk | grep IPAddress
 	
