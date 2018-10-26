@@ -8,7 +8,7 @@
 
 - 从头编译或者扩展现有的OpenShift或Cloud Foundry平台来搭建自己的PaaS环境
 
-#概念
+# 概念
 
 - docker 镜像(images)
 	- docker镜像是用于创建docker容器的模板
@@ -29,13 +29,13 @@
 - docker machine
 	- Docker Machine是一个简化Docker安装的命令行工具，通过一个简单的命令行即可在相应的平台上安装Docker，比如VirtualBox、 Digital Ocean、Microsoft Azure
 
-#安装
+# 安装
 
 - centos下安装  http://www.runoob.com/docker/centos-docker-install.html
 
 - macos下安装  http://www.runoob.com/docker/macos-docker-install.html
 
-#docker run --help
+# docker run --help
 
 - docker run ubuntu:15.10
 	- docker首先从本地主机上找镜像 ubuntu:15.10 是否存在，如果不存在，Docker 就会从镜像仓库 Docker Hub 下载公共镜像。
@@ -58,7 +58,7 @@
 
 
 
-#docker ps --help
+# docker ps --help
 
 - docker ps
 	- 查看当前运行的容器
@@ -72,13 +72,13 @@
 - docker ps -l
 	- 查询最后一次创建的容器
 
-#docker stats --help
+# docker stats --help
 
 - 显示容器资源使用情况统计信息的实时流
 - docker info
 	- 显示系统范围的信息
 
-#docker images --help
+# docker images --help
 
 - 列出本地主机上的镜像
 - REPOSITORY：表示镜像的仓库源
@@ -99,13 +99,13 @@
 	- DESCRIPTION:镜像的描述
 	- OFFICIAL:是否docker官方发布
 
-#创建镜像
+# 创建镜像
 
 - 当我们从docker镜像仓库中下载的镜像不能满足我们的需求时，我们可以通过以下两种方式对镜像进行更改
 	- 从已经创建的容器中更新镜像，并且提交这个镜像
 	- 使用 Dockerfile 指令来创建一个新的镜像
 
-##更新镜像
+## 更新镜像
 
 ➜  ~ docker run -t -i ubuntu:15.10 /bin/bash
 root@6f42765a2a30:/#
@@ -126,7 +126,7 @@ sha256:ff3edbeb6a97f2ecc56bd8f4fabc10e12085ccba7d8d2f38fc7f7e4b508acffa
 
 我们可以使用 docker images 命令来查看我们的新镜像
 
-##构建镜像
+## 构建镜像
 
 	Dockerfile文件
 	
@@ -153,7 +153,7 @@ sha256:ff3edbeb6a97f2ecc56bd8f4fabc10e12085ccba7d8d2f38fc7f7e4b508acffa
 - docker tag 镜像id  REPOSITORY:TAG
 	- 为镜像添加一个新的标签，会多出来一个镜像
 
-#网络端口映射
+# 网络端口映射
 
 - docker run --help
 	- -P :是容器内部端口随机映射到主机的高端口
@@ -166,7 +166,7 @@ sha256:ff3edbeb6a97f2ecc56bd8f4fabc10e12085ccba7d8d2f38fc7f7e4b508acffa
 - docker port 容器id
 	- 查看容器的端口绑定情况
 
-#docker安装第三方应用
+# docker安装第三方应用
 
 - docker search 镜像名
 	- 查找需要的镜像
@@ -175,9 +175,9 @@ sha256:ff3edbeb6a97f2ecc56bd8f4fabc10e12085ccba7d8d2f38fc7f7e4b508acffa
 	- 下载镜像到本地
 
 
-#部分命令说明
+# 部分命令说明
 
-##容器生命周期管理
+## 容器生命周期管理
 - run
 	- 创建一个新的容器并运行一个命令
 	- http://www.runoob.com/docker/docker-run-command.html
@@ -200,7 +200,7 @@ sha256:ff3edbeb6a97f2ecc56bd8f4fabc10e12085ccba7d8d2f38fc7f7e4b508acffa
 - exec
 	- 在运行的容器中执行命令
 
-##容器操作
+## 容器操作
 
 - ps
 	- 列出容器
@@ -229,7 +229,7 @@ sha256:ff3edbeb6a97f2ecc56bd8f4fabc10e12085ccba7d8d2f38fc7f7e4b508acffa
 - port
 	- 列出指定的容器的端口映射，或者查找将PRIVATE_PORT NAT到面向公众的端口
 
-##容器rootfs命令
+## 容器rootfs命令
 
 - cp
 	- 用于容器与主机之间的数据拷贝
@@ -240,7 +240,7 @@ sha256:ff3edbeb6a97f2ecc56bd8f4fabc10e12085ccba7d8d2f38fc7f7e4b508acffa
 - diff
 	- 检查容器里文件结构的更改
 
-##镜像仓库
+## 镜像仓库
 
 - login/logout
 	-  登陆到一个Docker镜像仓库，如果未指定镜像仓库地址，默认为官方仓库 Docker Hub
@@ -254,7 +254,7 @@ sha256:ff3edbeb6a97f2ecc56bd8f4fabc10e12085ccba7d8d2f38fc7f7e4b508acffa
 - search
 	- 从Docker Hub查找镜像,没有显示版本号。需要知道的话去https://hub.docker.com/ 搜索镜像的tag
 
-##本地镜像管理
+## 本地镜像管理
 
 - images
 	- 列出本地镜像
@@ -280,7 +280,7 @@ sha256:ff3edbeb6a97f2ecc56bd8f4fabc10e12085ccba7d8d2f38fc7f7e4b508acffa
 - import 
 	- 从归档文件中创建镜像
 
-##info|version
+## info|version
 
 - info
 	- 显示 Docker 系统信息，包括镜像和容器数
@@ -288,6 +288,6 @@ sha256:ff3edbeb6a97f2ecc56bd8f4fabc10e12085ccba7d8d2f38fc7f7e4b508acffa
 - version
 	- 显示 Docker 版本信息
 
-#参考
+# 参考
 - http://www.runoob.com/docker/docker-command-manual.html
 - http://www.cxyteam.com/2017/06/01/docker%E5%85%A5%E9%97%A8/
