@@ -54,5 +54,15 @@ jenkins/jenkins:latest
 	http://127.0.0.1:9090
 	初次访问界面会出现引导安装，选择默认的插件进行安装
 
-ps：持续交付中Jenkins进行代码的打包
+ps：持续交付中Jenkins进行代码的打包,产出镜像
+
+# 参考
+
+- [Jenkins凭证和SSH认证](http://up8.wang/2017/10/25/jenkins-credentials-ssh/ "Jenkins凭证和SSH认证")
+
+- [Jenkins创建job](https://www.jianshu.com/p/f88b574ccada "Jenkins创建job")
+
+- [Publish Over SSH插件实现远程自动部署](https://www.cnblogs.com/hanxiaohui/p/8796025.html "Publish Over SSH插件实现远程自动部署")
+
+- [Jenkins构建Docker镜像](http://www.ywnds.com/?p=7627 "Jenkins构建Docker镜像")
 
